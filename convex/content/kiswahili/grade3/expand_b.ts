@@ -1,0 +1,2066 @@
+import {
+  bq,
+  img,
+  LANG_IMG,
+  makeConcept,
+  mcq,
+  passage,
+  q1,
+  table,
+  text,
+} from "../../_bulk.ts";
+import type { StrandSeed } from "../../types.ts";
+
+/* KICD Kiswahili Gredi 3 (Lower Primary) — expansion strand B.
+ * Covers NEW topics not in "Sarufi na Insha", "Fasihi na Usomaji"
+ * (expand_a) or "Sarufi na Umezo" (expand_c):
+ * hadithi simulizi, methali, maelezo ya picha, silabi tata,
+ * umaskini na utajiri, na burudani/utamaduni/shukrani.
+ * Question keys are prefixed "k3b-" to stay globally unique. */
+
+/* ------------------------------------------------------------------ */
+/* Shared diagrams                                                    */
+/* ------------------------------------------------------------------ */
+
+const hadithiJedwali = table(
+  ["Sehemu", "Kazi", "Mfano"],
+  [
+    ["Utanaguliaji", "Kufungua hadithi na kuvutia hadhira", "Hadi hadithi ya zamani..."],
+    ["Matukio", "Kuyasimulia matukio kwa mpangilio", "Sungura alitembea msituni"],
+    ["Mazungumzo", "Kuwatazama wahusika wakizungumza", "Simba akasema..."],
+    ["Hitimisho", "Mwisho na maadili ya hadithi", "Na hadithi ilikamilika"],
+  ],
+  "Muundo wa hadithi simulizi",
+);
+
+const methaliJedwali = table(
+  ["Methali", "Maana", "Mfumano"],
+  [
+    ["Polepole bado mwalimu", "Kufanya polepole huleta ustadi", "Usimwombe haraka"],
+    ["Haba na majabaha", "Kitu pekee kinachokamilisha", "Hiki ndicho kitu cha mwisho"],
+    ["Kila msafiri hufika", "Kusubiri na kujizatiti huleta matokeo", "Utakufika hatimaye"],
+    ["Mgeni hufa kila siku", "Watembea hualiheshimu", "Tambua thamani ya nyumbani"],
+  ],
+  "Methali za hekima",
+);
+
+const pichaJedwali = table(
+  ["Kipengele", "Unauliza", "Mfano"],
+  [
+    ["Watu", "Nani wanakuwemo?", "Mama na mtoto"],
+    ["Matukio", "Wanafanya nini?", "Wanapika chakula"],
+    ["Mahali", "Wako wapi?", "Juu ya meza"],
+    ["Rangi", "Ni rangi gani?", "Meza ni ya kijani"],
+    ["Hisia", "Unahisi nini?", "Furaha na amani"],
+  ],
+  "Vipengele vya maelezo ya picha",
+);
+
+/* ------------------------------------------------------------------ */
+/* Sub-strand 1: Fasihi ya Mdomo na Hekima                            */
+/* ------------------------------------------------------------------ */
+
+const hadithiSimuliziConcept = makeConcept({
+  slug: "hadithi-simulizi",
+  title: "Hadithi simulizi",
+  summary:
+    "Hadithi simulizi ni hadithi inayosimuliwa kwa mdomo mbele ya hadhira. Jifunze muundo wake na mambo yanayofanya hadithi izungumzwe vizuri.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya hadithi simulizi",
+      "Kujua msimulizi na hadhira ya hadithi",
+      "Kueleza sehemu za hadithi simulizi",
+      "Kutofautisha hadithi simulizi na hadithi ya kusoma",
+    ],
+    explanation: [
+      "Hadithi simulizi ni hadithi inayosimuliwa kwa mdomo na msimulizi mbele ya hadhira. Msimulizi hutumia sauti, mwendo na uso wake kumvutia msikilizaji. Msimulizi wakati mwingine huitwa mwalemji, wa kale au mwalimu wa hadithi.",
+      "Hadhira ni watu wanaosikiliza hadithi: watoto, wazee au watu wote wa kijiji. Hadithi simulizi zinatokana na wazee wa zamani na huhifadhi utamaduni, maadili na hekima ya jamii.",
+      "Hadithi simulizi huwa na sehemu nne: utanaguliaji (hufungua hadithi na kuvutia hadhira), matukio (kusimulia matukio kwa mpangilio), mazungumzo ya wahusika (kutumia sauti tofauti kwa wahusika) na hitimisho (mwisho na maadili ya hadithi).",
+      "Tofauti na hadithi ya kusoma, hadithi simulizi haijakamilika kukamilika; msimulizi anaweza kubadilisha maneno au kuongeza maelezo wakati wa kusimulia. Msimulizi hutumia sauti ya hisia, kanaa, na kusimama, kujipinda, au kuzungumza kwa wahusika.",
+    ],
+    keyFacts: [
+      { title: "Hadithi simulizi", statement: "Hadithi inayosimuliwa kwa mdomo mbele ya hadhira." },
+      { title: "Msimulizi", statement: "Mtu anayesimulia hadithi; wakati mwingine huitwa mwalemji." },
+      { title: "Hadhira", statement: "Watu wanaosikiliza hadithi." },
+      { title: "Utanaguliaji", statement: "Sehemu ya kufungua hadithi na kuvutia hadhira." },
+      { title: "Hitimisho", statement: "Mwisho wa hadithi na maadili yake." },
+    ],
+    workedExample: {
+      problem: "Msimulizi anasimulia hadithi mbele ya watoto. Je, ni sehemu gani ya kwanza ya hadithi?",
+      diagram: hadithiJedwali,
+      steps: [
+        "Sehemu za hadithi ni utanaguliaji, matukio, mazungumzo na hitimisho.",
+        "Utanaguliaji huja kwanza kufungua hadithi.",
+      ],
+      answer: "Utanaguliaji.",
+    },
+    commonMistakes: [
+      "Kuchanganya msimulizi na msomaji",
+      "Kusahau sehemu za hadithi simulizi",
+      "Kudhani hadithi simulizi ni hadithi ya kusoma",
+      "Kuhisi hadhira si muhimu katika hadithi simulizi",
+    ],
+    realLifeLink:
+      "Unapojisikiliza hadithi ya babu au elder shuleni, unashuhudia hadithi simulizi.",
+    diagrams: [
+      hadithiJedwali,
+      passage(
+        "prose",
+        [
+          "Hadi hadithi ya zamani, palikuwa na kijiji kimoja.",
+          "Hadi hadithi ya zamani, palikuwa na kijiji kimoja.",
+          "Wazee wa kijiji walikusanyika usiku kukusikiliza hadithi.",
+          "Msimulizi alisimulia hadithi ya Sungura na Simba.",
+          "Watoto walisikiliza kwa makini na kujifunza maadili. Watoto walisikiliza kwa makini na kujifunza maadili.",
+        ],
+        { title: "Hadithi simulizi ya kijijini" },
+      ),
+      img(
+        LANG_IMG.storyteller,
+        "Mwanahadhari wa hadithi",
+        "Msimulizi hutumia sauti na mwendo kumvutia hadhira.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Hadithi simulizi",
+      statement: "Hadithi simulizi ni hadithi inayosimuliwa kwa mdomo mbele ya hadhira.",
+    },
+    {
+      kind: "definition",
+      title: "Msimulizi",
+      statement: "Mtu anayesimulia hadithi kwa mdomo.",
+    },
+    {
+      kind: "convention",
+      title: "Sehemu za hadithi",
+      statement: "Hadithi simulizi ina utanaguliaji, matukio, mazungumzo na hitimisho.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-hadithi-01",
+      "foundation",
+      "Hadithi simulizi ni nini?",
+      mcq(["Hadithi inayosimuliwa kwa mdomo", "Hadithi ya kusoma", "Shairi", "Barua"], 0),
+      "Hadithi inayosimuliwa kwa mdomo",
+      ["Hadithi simulizi husimuliwa kwa mdomo."],
+    ),
+    q1(
+      "k3b-hadithi-02",
+      "foundation",
+      "Msimulizi ni nani?",
+      mcq(["Mtu anayesoma kitabu", "Mtu anayesimulia hadithi", "Mtu anayelifanya shairi", "Mtu anayesikiliza tu"], 1),
+      "Mtu anayesimulia hadithi",
+      ["Msimulizi ni mtu anayesimulia hadithi."],
+    ),
+    q1(
+      "k3b-hadithi-03",
+      "foundation",
+      "Hadhira ni nani?",
+      mcq(["Watu wanaosikiliza hadithi", "Watu wanaosimulia hadithi", "Watu wanaandika hadithi", "Watu wanafanya hadithi"], 0),
+      "Watu wanaosikiliza hadithi",
+      ["Hadhira ni watu wanaosikiliza hadithi."],
+    ),
+    q1(
+      "k3b-hadithi-04",
+      "foundation",
+      "Msimulizi hutumia nini kumvutia hadhira?",
+      mcq(["Kitabu tu", "Sauti, mwendo na uso", "Video tu", "Picha tu"], 1),
+      "Sauti, mwendo na uso",
+      ["Msimulizi hutumia sauti, mwendo na uso."],
+    ),
+    q1(
+      "k3b-hadithi-05",
+      "foundation",
+      "Utanaguliaji ni nini?",
+      mcq(["Mwisho wa hadithi", "Sehemu ya kufungua hadithi", "Matukio ya hadithi", "Maadili ya hadithi"], 1),
+      "Sehemu ya kufungua hadithi",
+      ["Utanaguliaji hufungua hadithi."],
+      hadithiJedwali,
+    ),
+    q1(
+      "k3b-hadithi-06",
+      "foundation",
+      "Hitimisho la hadithi ni nini?",
+      mcq(["Mwanzo wa hadithi", "Mwisho na maadili", "Matukio", "Mazungumzo"], 1),
+      "Mwisho na maadili",
+      ["Hitimisho ni mwisho wa hadithi na maadili."],
+    ),
+    q1(
+      "k3b-hadithi-07",
+      "foundation",
+      "Mwalemji ni nani?",
+      mcq(["Mtu mdogo", "Mzee wa hekima", "Mtu mgeni", "Mwanafunzi"], 1),
+      "Mzee wa hekima",
+      ["Mwalemji ni mzee wa hekima."],
+    ),
+    q1(
+      "k3b-hadithi-08",
+      "foundation",
+      "Hadithi simulizi hutokana na wapi?",
+      mcq(["Mitabu", "Wazee wa zamani", "Mitandaoni", "Magazeti"], 1),
+      "Wazee wa zamani",
+      ["Hadithi simulizi zinatokana na wazee."],
+    ),
+    q1(
+      "k3b-hadithi-09",
+      "foundation",
+      "Ni sentensi ipi ni hadithi simulizi?",
+      mcq(
+        [
+          "Msimulizi anasimulia hadithi mbele ya hadhira",
+          "Mwanafunzi anasoma hadithi",
+          "Mwalimu anaandika hadithi",
+          "Mtu anatafuta hadithi",
+        ],
+        0,
+      ),
+      "Msimulizi anasimulia hadithi mbele ya hadhira",
+      ["Hadithi simulizi husimuliwa kwa mdomo."],
+    ),
+    q1(
+      "k3b-hadithi-10",
+      "foundation",
+      "Matukio ya hadithi ni nini?",
+      mcq(["Mazungumzo", "Kusimulia matukio kwa mpangilio", "Mazoezi", "Michezo"], 1),
+      "Kusimulia matukio kwa mpangilio",
+      ["Matukio ni matukio yanayofanyika."],
+    ),
+    q1(
+      "k3b-hadithi-11",
+      "standard",
+      "Tazama kifungu. Msimulizi alikuwa na nani?",
+      mcq(["Watoto", "Wazee wa kijiji", "Wanafunzi", "Wageni"], 1),
+      "Wazee wa kijiji",
+      ["Wazee wa kijiji walikusanyika kusikiliza hadithi."],
+      passage(
+        "prose",
+        ["Wazee wa kijiji walikusanyika usiku kukusikiliza hadithi."],
+        { title: "Kifungu" },
+      ),
+    ),
+    q1(
+      "k3b-hadithi-12",
+      "standard",
+      "Hadithi simulizi huhifadhi nini cha jamii?",
+      mcq(["Vitabu", "Utamaduni na hekima", "Picha", "Michezo"], 1),
+      "Utamaduni na hekima",
+      ["Hadithi simulizi huhifadhi utamaduni na hekima."],
+    ),
+    q1(
+      "k3b-hadithi-13",
+      "standard",
+      "Ni tofauti gani kati ya hadithi simulizi na hadithi ya kusoma?",
+      mcq(
+        [
+          "Hadithi simulizi husomwa; hadithi ya kusoma husimuliwa",
+          "Hadithi simulizi husimuliwa kwa mdomo; hadithi ya kusoma husomwa",
+          "Hadithi simulizi ni shairi; hadithi ya kusoma ni barua",
+          "Hadithi simulizi ni hadithi ya wazee; hadithi ya kusoma ni hadithi ya watoto",
+        ],
+        1,
+      ),
+      "Hadithi simulizi husimuliwa kwa mdomo; hadithi ya kusoma husomwa",
+      ["Tofauti ni njia ya kusimulia."],
+    ),
+    q1(
+      "k3b-hadithi-14",
+      "standard",
+      "Mazungumzo ya wahusika katika hadithi simulizi hutumiwa kwa nini?",
+      mcq([
+        "Ili kufanya hadithi kuwa ndefu",
+        "Ili kutofautisha wahusika na kufanya hadithi iwe ya kuvutia",
+        "Ili kufanya hadithi kuwa ngumu",
+        "Ili kufanya hadithi kuwa fupi",
+      ], 1),
+      "Ili kutofautisha wahusika na kufanya hadithi iwe ya kuvutia",
+      ["Mazungumzo husaidia kutofautisha wahusika."],
+    ),
+    q1(
+      "k3b-hadithi-15",
+      "standard",
+      "Ni sehemu ipi ya hadithi simulizi hutoa maadili?",
+      mcq(["Utanaguliaji", "Matukio", "Mazungumzo", "Hitimisho"], 3),
+      "Hitimisho",
+      ["Hitimisho hutoa maadili ya hadithi."],
+    ),
+    q1(
+      "k3b-hadithi-16",
+      "standard",
+      "Msimulizi anaweza kufanya nini wakati wa kusimulia hadithi?",
+      mcq([
+        "Kusoma tu",
+        "Kuongeza maelezo au kubadilisha maneno",
+        "Kuandika tu",
+        "Kucheza tu",
+      ], 1),
+      "Kuongeza maelezo au kubadilisha maneno",
+      ["Hadithi simulizi si ndefu; msimulizi anaweza kubadilisha."],
+    ),
+    q1(
+      "k3b-hadithi-17",
+      "standard",
+      "Ni sentensi ipi inaonyesha msimulizi atumie sauti ya hisia?",
+      mcq(
+        [
+          "Sungura akasema kwa sauti ya hofu: 'Mimi sitaki!'",
+          "Sungura alitembea polepole msituni.",
+          "Hadithi ilianza usiku.",
+          "Simba alilala usingizini.",
+        ],
+        0,
+      ),
+      "Sungura akasema kwa sauti ya hofu: 'Mimi sitaki!'",
+      ["Sauti ya hisia husaidia kuonyesha hisia ya mhusika."],
+    ),
+    q1(
+      "k3b-hadithi-18",
+      "standard",
+      "Watoto walisikiliza hadithi simulizi kwa nini?",
+      mcq([
+        "Ili kujifunza maadili",
+        "Ili kucheza tu",
+        "Ili kulala tu",
+        "Ili kula tu",
+      ], 0),
+      "Ili kujifunza maadili",
+      ["Watoto husikiliza ili kujifunza maadili."],
+    ),
+    q1(
+      "k3b-hadithi-19",
+      "advanced",
+      "Kwa nini hadithi simulizi ni muhimu kwa jamii?",
+      mcq(
+        [
+          "Kwa sababu hufundisha maadili na kuhifadhi utamaduni",
+          "Kwa sababu ni fupi",
+          "Kwa sababu ni rahisi",
+          "Kwa sababu ni ya kigeni",
+        ],
+        0,
+      ),
+      "Kwa sababu hufundisha maadili na kuhifadhi utamaduni",
+      ["Hadithi simulizi hufundisha maadili na kuhifadhi utamaduni."],
+    ),
+    q1(
+      "k3b-hadithi-20",
+      "advanced",
+      "Msimulizi anasimulia hadithi ya zamani mbele ya hadhira. Je, ni njia gani bora ya kufungua hadithi?",
+      mcq(
+        [
+          "Kwa mutazamo wa historia tu",
+          "Kwa utanaguliaji wa kuvutia hadhira",
+          "Kwa hitimisho tu",
+          "Kwa barua rasmi",
+        ],
+        1,
+      ),
+      "Kwa utanaguliaji wa kuvutia hadhira",
+      ["Utanaguliaji huvutia hadhira mwanzoni."],
+    ),
+  ],
+});
+
+const methaliConcept = makeConcept({
+  slug: "methali",
+  title: "Methali",
+  summary:
+    "Methali ni usemi mfupi wa hekima unaotokana na uzoefu wa wazee. Jifunze kuzitambua na kuzitumia kwenye mazungumzo na maandishi.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya methali",
+      "Kujua methali maarufu za Kiswahili",
+      "Kueleza maana ya methali",
+      "Kutumia methali katika sentensi",
+    ],
+    explanation: [
+      "Methali ni usemi mfupi wa hekima unaotokana na uzoefu wa wazee. Methali hufundisha maadili, busara na hekima ya maisha. Methali mara nyingi hutumiwa katika mazungumzo na maandishi ya hekima.",
+      "Mfano wa methali ni 'Polepole bado mwalimu' — inamaanisha kufanya polepole huleta ustadi. 'Haba na majabaha' inamaanisha kitu pekee kinachokamilisha au mwisho wa kitu. 'Kila msafiri hufika' inamaanisha kusubiri na kujizatiti huleta matokeo. 'Mgeni hufa kila siku' inamaanisha wageni ni wa muda mfupi; tambua thamani ya nyumbani.",
+      "Tunapotumia methali, tunafanya sentensi zetu kuwa na hekima. Kwa mfano 'Polepole bado mwalimu' tunasema unapomuambia mtu asifanye haraka. Methali ni ya kale na ya busara.",
+      "Tazama jedwali la methali. Utajua kusoma na kuelewa methali. Kumbuka: methali ni usemi mfupi wa hekima; sio hadithi wala shairi.",
+    ],
+    keyFacts: [
+      { title: "Methali", statement: "Usemi mfupi wa hekima unaotokana na uzoefu wa wazee." },
+      { title: "Maana ya methali", statement: "Hufundisha maadili na busara ya maisha." },
+      { title: "Mfano", statement: "Polepole bado mwalimu." },
+      { title: "Matumizi", statement: "Hutumika katika mazungumzo na maandishi." },
+    ],
+    workedExample: {
+      problem: "Eleza maana ya methali 'Kila msafiri hufika'.",
+      diagram: methaliJedwali,
+      steps: [
+        "Methali 'Kila msafiri hufika' inamaanisha kila mtu atafika hatimaye.",
+        "Hii inafundisha kutokata tamaa na kukaa na bidii.",
+      ],
+      answer: "Kusubiri na kujizatiti huleta matokeo.",
+    },
+    commonMistakes: [
+      "Kuchanganya methali na hadithi",
+      "Kuchanganya methali na msemo",
+      "Kutoelewa maana ya methali",
+      "Kuchanganya methali za Mswahili",
+    ],
+    realLifeLink:
+      "Unapotumia methali kama 'Polepole bado mwalimu' unapoongea na watu, unatumia busara ya zamani.",
+    diagrams: [
+      methaliJedwali,
+      passage(
+        "prose",
+        [
+          "Polepole bado mwalimu. Tunapaswa kufanya mambo polepole ili tufaulu.",
+          "Kila msafiri hufika. Hatupaswi kukata tamaa.",
+          "Mgeni hufa kila siku. Tambua thamani ya nyumbani kwako.",
+        ],
+        { title: "Methali za hekima" },
+      ),
+      img(
+        LANG_IMG.readingTree,
+        "Mtoto akisoma chini ya mti",
+        "Methali ni hekima ya wazee.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Methali",
+      statement: "Methali ni usemi mfupi wa hekima unaotokana na uzoefu wa wazee.",
+    },
+    {
+      kind: "definition",
+      title: "Maana ya methali",
+      statement: "Maana ya methali ni fundisho au hekima ya maisha.",
+    },
+    {
+      kind: "convention",
+      title: "Matumizi",
+      statement: "Methali hutumiwa katika mazungumzo na maandishi.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-methali-01",
+      "foundation",
+      "Methali ni nini?",
+      mcq(["Usemi mfupi wa hekima", "Hadithi", "Shairi", "Barua"], 0),
+      "Usemi mfupi wa hekima",
+      ["Methali ni usemi mfupi wa hekima."],
+    ),
+    q1(
+      "k3b-methali-02",
+      "foundation",
+      "Methali hutokana na wapi?",
+      mcq(["Mitabu", "Uzoefu wa wazee", "Mitandaoni", "Magazeti"], 1),
+      "Uzoefu wa wazee",
+      ["Methali hutokana na uzoefu wa wazee."],
+    ),
+    q1(
+      "k3b-methali-03",
+      "foundation",
+      "Ni methali ipi ya hekima?",
+      mcq(
+        ["Polepole bado mwalimu",
+          "Nakupenda sana. Baraka",
+          "Habari za asubuhi",
+          "Tarehe 15 Machi",
+        ],
+        0,
+      ),
+      "Polepole bado mwalimu",
+      ["Methali ni usemi wa hekima."],
+    ),
+    q1(
+      "k3b-methali-04",
+      "foundation",
+      "Methali 'Polepole bado mwalimu' inamaanisha nini?",
+      mcq(
+        ["Haraka ni bora",
+          "Kufanya polepole huleta ustadi",
+          "Mwalimu ni mrefu",
+          "Polepole ni mbaya",
+        ],
+        1,
+      ),
+      "Kufanya polepole huleta ustadi",
+      ["Methali hii inafundisha kufanya polepole."],
+    ),
+    q1(
+      "k3b-methali-05",
+      "foundation",
+      "Methali 'Haba na majabaha' inamaanisha nini?",
+      mcq(
+        ["Kitu pekee kinachokamilisha",
+          "Kitu cha kuanza",
+          "Kitu cha katikati",
+          "Kitu cha mwisho",
+        ],
+        0,
+      ),
+      "Kitu pekee kinachokamilisha",
+      ["Haba na majabaha inamaanisha kitu pekee kinachokamilisha."],
+    ),
+    q1(
+      "k3b-methali-06",
+      "foundation",
+      "Methali 'Kila msafiri hufika' inamaanisha nini?",
+      mcq(
+        ["Kila mtu atafika hatimaye",
+          "Kila mtu atakufa",
+          "Kila mtu atacheza",
+          "Kila mtu atapotea",
+        ],
+        0,
+      ),
+      "Kila mtu atafika hatimaye",
+      ["Methali hii inafundisha kutokata tamaa."],
+    ),
+    q1(
+      "k3b-methali-07",
+      "foundation",
+      "Methali 'Mgeni hufa kila siku' inamaanisha nini?",
+      mcq(
+        ["Wageni ni wa muda mfupi; tambua thamani ya nyumbani",
+          "Wageni ni wazuri",
+          "Wageni ni wabaya",
+          "Wageni ni wa milele",
+        ],
+        0,
+      ),
+      "Wageni ni wa muda mfupi; tambua thamani ya nyumbani",
+      ["Methali hii inafundisha kutambua thamani ya nyumbani."],
+    ),
+    q1(
+      "k3b-methali-08",
+      "foundation",
+      "Methali hutumiwa wapi?",
+      mcq(["Katika mazungumzo na maandishi", "Kwenye vitabu tu", "Kwenye mitandaoni tu", "Kwenye michezo tu"], 0),
+      "Katika mazungumzo na maandishi",
+      ["Methali hutumiwa katika mazungumzo na maandishi."],
+    ),
+    q1(
+      "k3b-methali-09",
+      "foundation",
+      "Ni sentensi ipi ni methali?",
+      mcq(
+        [
+          "Polepole bado mwalimu",
+          "Sungura alitembea msituni",
+          "Nakupenda sana. Amina",
+          "Tarehe 15 Machi",
+        ],
+        0,
+      ),
+      "Polepole bado mwalimu",
+      ["Methali ni usemi wa hekima."],
+    ),
+    q1(
+      "k3b-methali-10",
+      "foundation",
+      "Methali ni ya nani?",
+      mcq(["Watoto", "Wazee", "Vijana", "Wageni"], 1),
+      "Wazee",
+      ["Methali ni ya wazee."],
+    ),
+    q1(
+      "k3b-methali-11",
+      "standard",
+      "Tazama jedwali. Methali 'Kila msafiri hufika' inafundisha nini?",
+      mcq(
+        ["Kukata tamaa",
+          "Kutokata tamaa na kukaa na bidii",
+          "Kucheza haraka",
+          "Kula haraka",
+        ],
+        1,
+      ),
+      "Kutokata tamaa na kukaa na bidii",
+      ["Methali hii inafundisha kutokata tamaa."],
+      methaliJedwali,
+    ),
+    q1(
+      "k3b-methali-12",
+      "standard",
+      "Methali 'Mgeni hufa kila siku' inafundisha nini?",
+      mcq(
+        ["Kuona wageni ni wazuri",
+          "Kutambua thamani ya nyumbani",
+          "Kuona wageni ni wabaya",
+          "Kuona wageni ni wa milele",
+        ],
+        1,
+      ),
+      "Kutambua thamani ya nyumbani",
+      ["Methali hii inafundisha kutambua thamani ya nyumbani."],
+    ),
+    q1(
+      "k3b-methali-13",
+      "standard",
+      "Ni sentensi ipi inatumia methali kwa usahihi?",
+      mcq(
+        [
+          "Polepole bado mwalimu, tunafanya polepole",
+          "Nakupenda sana, Polepole bado mwalimu",
+          "Sungura alitembea, Polepole bado mwalimu",
+          "Tarehe 15 Machi, Polepole bado mwalimu",
+        ],
+        0,
+      ),
+      "Polepole bado mwalimu, tunafanya polepole",
+      ["Methali hutumika kuonyesha hekima."],
+    ),
+    q1(
+      "k3b-methali-14",
+      "standard",
+      "Methali 'Polepole bado mwalimu' inafundisha nini?",
+      mcq(
+        ["Kufanya haraka",
+          "Kufanya polepole",
+          "Kufanya vibaya",
+          "Kufanya vizuri",
+        ],
+        1,
+      ),
+      "Kufanya polepole",
+      ["Methali hii inafundisha kufanya polepole."],
+    ),
+    q1(
+      "k3b-methali-15",
+      "standard",
+      "Ni sentensi ipi si methali?",
+      mcq(
+        [
+          "Polepole bado mwalimu",
+          "Haba na majabaha",
+          "Kila msafiri hufika",
+          "Mgeni hufa kila siku",
+        ],
+        3,
+      ),
+      "Mgeni hufa kila siku",
+      ["Hii ni methali, si hadithi."],
+    ),
+    q1(
+      "k3b-methali-16",
+      "standard",
+      "Methali hutumika kuonyesha nini?",
+      mcq(["Hekima", "Uchovu", "Hasira", "Uoga"], 0),
+      "Hekima",
+      ["Methali hutumika kuonyesha hekima."],
+    ),
+    q1(
+      "k3b-methali-17",
+      "standard",
+      "Ni methali gani unafaa kutumika unapomuambia mtu asikate tamaa?",
+      mcq(
+        [
+          "Polepole bado mwalimu",
+          "Haba na majabaha",
+          "Kila msafiri hufika",
+          "Mgeni hufa kila siku",
+        ],
+        2,
+      ),
+      "Kila msafiri hufika",
+      ["Methali hii inafundisha kutokata tamaa."],
+    ),
+    q1(
+      "k3b-methali-18",
+      "standard",
+      "Tazama kifungu. Methali gani imetumika?",
+      mcq(
+        ["Polepole bado mwalimu",
+          "Haba na majabaha",
+          "Kila msafiri hufika",
+          "Mgeni hufa kila siku",
+        ],
+        0,
+      ),
+      "Polepole bado mwalimu",
+      ["Methali hii imetumiwa katika kifungu."],
+      passage(
+        "prose",
+        ["Polepole bado mwalimu. Tunapaswa kufanya mambo polepole ili tufaulu."],
+        { title: "Methali katika maandishi" },
+      ),
+    ),
+    q1(
+      "k3b-methali-19",
+      "advanced",
+      "Kwa nini tunatumia methali?",
+      mcq(
+        [
+          "Ili kufanya sentensi zetu kuwa na hekima",
+          "Ili kufanya sentensi zetu kuwa ndefu",
+          "Ili kufanya sentensi zetu kuwa ngumu",
+          "Ili kufanya sentensi zetu kuwa fupi",
+        ],
+        0,
+      ),
+      "Ili kufanya sentensi zetu kuwa na hekima",
+      ["Methali ina hekima ya busara."],
+    ),
+    q1(
+      "k3b-methali-20",
+      "advanced",
+      "Tazama methali 'Kila msafiri hufika'. Je, methali hii inamaanisha nini?",
+      mcq(
+        [
+          "Kila mtu atafika hatimaye",
+          "Kila mtu atakufa",
+          "Kila mtu atacheza",
+          "Kila mtu atapotea",
+        ],
+        0,
+      ),
+      "Kila mtu atafika hatimaye",
+      ["Methali hii inafundisha kutokata tamaa."],
+    ),
+  ],
+});
+
+/* ------------------------------------------------------------------ */
+/* Sub-strand 2: Maelezo na Lugha                                      */
+/* ------------------------------------------------------------------ */
+
+const maelezoPichaConcept = makeConcept({
+  slug: "maelezo-ya-picha",
+  title: "Maelezo ya picha",
+  summary:
+    "Maelezo ya picha ni kueleza picha kwa maneno. Jifunze kueleza nani, anafanya nini, wapi, rangi na hisia za picha.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya maelezo ya picha",
+      "Kueleza vipengele vya maelezo ya picha",
+      "Kuandika maelezo mafupi ya picha",
+      "Kutumia sentensi za maelezo za picha",
+    ],
+    explanation: [
+      "Maelezo ya picha ni kueleza picha kwa maneno. Tunapoeleza picha, tunatafuta vipengele muhimu: nani wanakuwemo (watu au wanyama), wanachofanya (matukio), wapi (mahali), rangi (rangi za vitu) na hisia (hisia za mtu au picha).",
+      "Tunapoandika maelezo ya picha, tunatumia sentensi fupi na rahisi. Tunaeleza kwanza nini tunaona, halafu tunasema nini kinafanyika, wapi, na rangi. Mwisho tunaeleza hisia zetu.",
+      "Mfano wa maelezo ya picha: 'Katika picha, ninaona mama na mtoto. Wanapika chakula juu ya meza. Meza ni ya kijani. Ninafurahi kwa sababu wanapika pamoja.' Maelezo haya yanaeleza watu, matukio, mahali, rangi na hisia.",
+      "Tazama jedwali la vipengele vya maelezo ya picha. Utajua kueleza picha kwa usahihi. Kumbuka: maelezo ya picha hutumia maneno yanayoelezea nini unachoona.",
+    ],
+    keyFacts: [
+      { title: "Maelezo ya picha", statement: "Kueleza picha kwa maneno." },
+      { title: "Vipengele", statement: "Watu, matukio, mahali, rangi na hisia." },
+      { title: "Sentensi", statement: "Tunatumia sentensi fupi na rahisi." },
+      { title: "Mfano", statement: "Katika picha, ninaona..." },
+    ],
+    workedExample: {
+      problem: "Eleza picha ya mama na mtoto wakipika chakula.",
+      diagram: pichaJedwali,
+      steps: [
+        "Watu: mama na mtoto",
+        "Matukio: wanapika chakula",
+        "Mahali: juu ya meza",
+        "Rangi: meza ni ya kijani",
+        "Hisia: furaha",
+      ],
+      answer: "Maelezo ya picha yenye watu, matukio, mahali, rangi na hisia.",
+    },
+    commonMistakes: [
+      "Kueleza picha bila vipengele",
+      "Kutoa maelezo yasiyo na maana",
+      "Kusahau kutaja rangi",
+      "Kutoa maelezo marefu sana",
+    ],
+    realLifeLink:
+      "Unapoeleza picha ya sherehe, harusi au safari kwa rafiki, unatumia maelezo ya picha.",
+    diagrams: [
+      pichaJedwali,
+      passage(
+        "prose",
+        [
+          "Katika picha, ninaona mama na mtoto.",
+          "Wanapika chakula juu ya meza.",
+          "Meza ni ya kijani.",
+          "Ninafurahi kwa sababu wanapika pamoja.",
+        ],
+        { title: "Maelezo ya picha" },
+      ),
+      img(
+        LANG_IMG.familyStory,
+        "Familia ikipika chakula",
+        "Maelezo ya picha husaidia kueleza kilichoonekana.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Maelezo ya picha",
+      statement: "Maelezo ya picha ni kueleza picha kwa maneno.",
+    },
+    {
+      kind: "convention",
+      title: "Vipengele",
+      statement: "Maelezo ya picha vina watu, matukio, mahali, rangi na hisia.",
+    },
+    {
+      kind: "convention",
+      title: "Sentensi",
+      statement: "Maelezo ya picha hutumia sentensi fupi na rahisi.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-picha-01",
+      "foundation",
+      "Maelezo ya picha ni nini?",
+      mcq(["Kueleza picha kwa maneno", "Kuandika hadithi", "Kuandika shairi", "Kuandika barua"], 0),
+      "Kueleza picha kwa maneno",
+      ["Maelezo ya picha ni kueleza picha kwa maneno."],
+    ),
+    q1(
+      "k3b-picha-02",
+      "foundation",
+      "Ni kipengele gani cha maelezo ya picha kinachoonyesha nani?",
+      mcq(["Matukio", "Watu", "Rangi", "Hisia"], 1),
+      "Watu",
+      ["Watu ni nani wanakuwemo."],
+      pichaJedwali,
+    ),
+    q1(
+      "k3b-picha-03",
+      "foundation",
+      "Ni kipengele gani cha maelezo ya picha kinachoonyesha wapi?",
+      mcq(["Watu", "Matukio", "Mahali", "Rangi"], 2),
+      "Mahali",
+      ["Mahali ni wapi."],
+    ),
+    q1(
+      "k3b-picha-04",
+      "foundation",
+      "Ni kipengele gani cha maelezo ya picha kinachoonyesha hisia?",
+      mcq(["Watu", "Matukio", "Rangi", "Hisia"], 3),
+      "Hisia",
+      ["Hisia ni hisia za mtu au picha."],
+    ),
+    q1(
+      "k3b-picha-05",
+      "foundation",
+      "Ni sentensi ipi ni maelezo ya picha?",
+      mcq(
+        [
+          "Katika picha, ninaona mama na mtoto",
+          "Nakupenda sana. Amina",
+          "Habari za asubuhi",
+          "Tarehe 15 Machi",
+        ],
+        0,
+      ),
+      "Katika picha, ninaona mama na mtoto",
+      ["Maelezo ya picha huanza na 'Katika picha, ninaona'."],
+    ),
+    q1(
+      "k3b-picha-06",
+      "foundation",
+      "Ni sentensi ipi inaonyesha rangi katika maelezo ya picha?",
+      mcq(
+        [
+          "Meza ni ya kijani",
+          "Mama anapika",
+          "Mtoto anacheza",
+          "Picha ni nzuri",
+        ],
+        0,
+      ),
+      "Meza ni ya kijani",
+      ["Maelezo ya rangi huanza na 'ni ya'."],
+    ),
+    q1(
+      "k3b-picha-07",
+      "foundation",
+      "Maelezo ya picha hutumia sentensi gani?",
+      mcq(["Fupi na rahisi", "Ndefu na ngumu", "Fupi na ngumu", "Ndefu na rahisi"], 0),
+      "Fupi na rahisi",
+      ["Maelezo ya picha hutumia sentensi fupi na rahisi."],
+    ),
+    q1(
+      "k3b-picha-08",
+      "foundation",
+      "Ni sentensi ipi inaonyesha matukio katika maelezo ya picha?",
+      mcq(
+        [
+          "Wanapika chakula",
+          "Meza ni ya kijani",
+          "Mama na mtoto",
+          "Ninafurahi",
+        ],
+        0,
+      ),
+      "Wanapika chakula",
+      ["Matukio ni-actions yanayofanyika."],
+    ),
+    q1(
+      "k3b-picha-09",
+      "foundation",
+      "Ni sentensi ipi inaonyesha mahali katika maelezo ya picha?",
+      mcq(
+        [
+          "Juu ya meza",
+          "Mama na mtoto",
+          "Wanapika",
+          "Ninafurahi",
+        ],
+        0,
+      ),
+      "Juu ya meza",
+      ["Mahali ni wapi."],
+    ),
+    q1(
+      "k3b-picha-10",
+      "foundation",
+      "Maelezo ya picha husaidia nini?",
+      mcq(["Kueleza kilichoonekana", "Kufanya hadithi", "Kuandika shairi", "Kuandika barua"], 0),
+      "Kueleza kilichoonekana",
+      ["Maelezo ya picha husaidia kueleza kilichoonekana."],
+    ),
+    q1(
+      "k3b-picha-11",
+      "standard",
+      "Tazama maelezo. Watu nani wanakuwemo kwenye picha?",
+      mcq(["Mama na mtoto", "Baba na mtoto", "Mwalimu na mwanafunzi", "Daktari na mgonjwa"], 0),
+      "Mama na mtoto",
+      ["Watu wanakuwemo ni mama na mtoto."],
+      passage(
+        "prose",
+        ["Katika picha, ninaona mama na mtoto."],
+        { title: "Maelezo ya picha" },
+      ),
+    ),
+    q1(
+      "k3b-picha-12",
+      "standard",
+      "Tazama maelezo. Wanachofanya nini kwenye picha?",
+      mcq(["Wanapika chakula", "Wanacheza", "Wanasoma", "Wanalala"], 0),
+      "Wanapika chakula",
+      ["Wanapika chakula juu ya meza."],
+      passage(
+        "prose",
+        ["Wanapika chakula juu ya meza."],
+        { title: "Maelezo ya picha" },
+      ),
+    ),
+    q1(
+      "k3b-picha-13",
+      "standard",
+      "Tazama maelezo. Rangi ya meza ni ipi?",
+      mcq(["Nyekundu", "Kijani", "Nyeusi", "Nyeupe"], 1),
+      "Kijani",
+      ["Meza ni ya kijani."],
+      passage(
+        "prose",
+        ["Meza ni ya kijani."],
+        { title: "Maelezo ya picha" },
+      ),
+    ),
+    q1(
+      "k3b-picha-14",
+      "standard",
+      "Ni sentensi ipi inafaa kuwa hisia za picha?",
+      mcq(
+        [
+          "Ninafurahi",
+          "Mama na mtoto",
+          "Wanapika",
+          "Meza ni ya kijani",
+        ],
+        0,
+      ),
+      "Ninafurahi",
+      ["Hisia ni furaha."],
+    ),
+    q1(
+      "k3b-picha-15",
+      "standard",
+      "Ni sentensi ipi si vipengele vya maelezo ya picha?",
+      mcq(
+        [
+          "Watu",
+          "Matukio",
+          "Mahali",
+          "Saa",
+        ],
+        3,
+      ),
+      "Saa",
+      ["Saa si kipengele vya maelezo ya picha."],
+    ),
+    q1(
+      "k3b-picha-16",
+      "standard",
+      "Maelezo ya picha huanza vipi?",
+      mcq(["Kwa 'Katika picha, ninaona'", "Kwa 'Habari'", "Kwa 'Nakupenda'", "Kwa 'Tarehe'"], 0),
+      "Kwa 'Katika picha, ninaona'",
+      ["Maelezo ya picha huanza na 'Katika picha, ninaona'."],
+    ),
+    q1(
+      "k3b-picha-17",
+      "standard",
+      "Ni sentensi ipi inaonyesha mahali na matukio pamoja?",
+      mcq(
+        [
+          "Wanapika chakula juu ya meza",
+          "Mama na mtoto",
+          "Meza ni ya kijani",
+          "Ninafurahi",
+        ],
+        0,
+      ),
+      "Wanapika chakula juu ya meza",
+      ["Sentensi hii inaonyesha matukio na mahali."],
+    ),
+    q1(
+      "k3b-picha-18",
+      "advanced",
+      "Kwa nini maelezo ya picha hutumia sentensi fupi na rahisi?",
+      mcq(
+        [
+          "Ili kueleza picha kwa urahisi",
+          "Ili kufanya picha kuwa ndefu",
+          "Ili kufanya picha kuwa ngumu",
+          "Ili kufanya picha kuwa ya kigeni",
+        ],
+        0,
+      ),
+      "Ili kueleza picha kwa urahisi",
+      ["Maelezo ya picha hutumia sentensi fupi na rahisi."],
+    ),
+    q1(
+      "k3b-picha-19",
+      "advanced",
+      "Andika maelezo ya picha ya mama na mtoto wakipika chakula.",
+      text([
+        "Katika picha, ninaona mama na mtoto wanapika chakula",
+        "katika picha ninaona mama na mtoto wanapika chakula",
+        "Mama na mtoto wanapika chakula",
+        "mama na mtoto wanapika chakula",
+      ]),
+      "e.g. Katika picha, ninaona mama na mtoto wanapika chakula.",
+      ["Maelezo ya picha yana watu, matukio, mahali, rangi na hisia."],
+    ),
+  ],
+});
+
+const silabiTataConcept = makeConcept({
+  slug: "silabi-tata",
+  title: "Silabi tata",
+  summary:
+    "Silabi tata ni maneno yanayosimilia sauti ya kitu kinachoendelea. Jifunze kutambua na kutumia silabi tata.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya silabi tata",
+      "Kujua mifano ya silabi tata",
+      "Kutumia silabi tata katika sentensi",
+    ],
+    explanation: [
+      "Silabi tata ni maneno yanayosimilia sauti ya kitu kinachoendelea. Silabi tata husaidia kusikia sauti ya vitu kama wanyama, mitambo na matukio. Silabi tata mara nyingi huunganishwa kwa viambishi.",
+      "Mfano wa silabi tata ni 'meo meo' (paka), 'ngurunga' (ng'ombe), 'baa' (kondoo), 'puu' (tarumbeta), 'buu' (keke/beli), 'kwa-za' (ngoma). Silabi tata husaidia kusikia sauti ya vitu kwa urahisi.",
+      "Tunapotumia silabi tata, tunafanya sentensi zetu kuwa na sauti. Kwa mfano 'Paka anakwenda meo meo' au 'Ng'ombe anasema ngurunga'. Silabi tata ni ya kufurahisha kusikia na ya kufundisha.",
+      "Tazama jedwali la silabi tata. Utajua kutambua na kutumia silabi tata. Kumbuka: silabi tata ni maneno yanayosimilia sauti.",
+    ],
+    keyFacts: [
+      { title: "Silabi tata", statement: "Maneno yanayosimilia sauti ya kitu kinachoendelea." },
+      { title: "Mfano", statement: "Meo meo (paka), ngurunga (ng'ombe), baa (kondoo)." },
+      { title: "Matumizi", statement: "Hutumika katika sentensi na mazungumzo." },
+      { title: "Faida", statement: "Husaidia kusikia sauti na kufundisha." },
+    ],
+    workedExample: {
+      problem: "Taja silabi tata ya paka.",
+      steps: [
+        "Paka anatamka 'meo meo'.",
+        "Silabi tata ya paka ni 'meo meo'.",
+      ],
+      answer: "Meo meo.",
+    },
+    commonMistakes: [
+      "Kuchanganya silabi tata na maneno ya kawaida",
+      "Kusahau silabi tata za wanyama",
+      "Kuchanganya silabi tata za mitambo",
+      "Kutoa silabi tata zisizo sahihi",
+    ],
+    realLifeLink:
+      "Unapotumia silabi tata kama 'meo meo' unapoongea na rafiki, unafanya mazungumzo kuwa ya kufurahisha.",
+    diagrams: [
+      table(
+        ["Kitu", "Silabi tata"],
+        [
+          ["Paka", "meo meo"],
+          ["Ng'ombe", "ngurunga"],
+          ["Kondoo", "baa"],
+          ["Tarumbeta", "puu"],
+          ["Keke", "buu"],
+        ],
+        "Silabi tata za wanyama na mitambo",
+      ),
+      passage(
+        "prose",
+        [
+          "Paka anasema meo meo.",
+          "Ng'ombe anasema ngurunga.",
+          "Kondoo anasema baa.",
+          "Tarumbeta inatoa sauti ya puu.",
+        ],
+        { title: "Silabi tata" },
+      ),
+      img(
+        LANG_IMG.savanna,
+        "Wanyama kwetu savana",
+        "Silabi tata husaidia kusikia sauti za wanyama.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Silabi tata",
+      statement: "Silabi tata ni maneno yanayosimilia sauti ya kitu kinachoendelea.",
+    },
+    {
+      kind: "convention",
+      title: "Matumizi",
+      statement: "Silabi tata hutumiwa katika sentensi na mazungumzo.",
+    },
+    {
+      kind: "principle",
+      title: "Faida",
+      statement: "Silabi tata husaidia kusikia sauti na kufundisha.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-silabi-01",
+      "foundation",
+      "Silabi tata ni nini?",
+      mcq(["Maneno yanayosimilia sauti", "Maneno marefu", "Maneno mafupi", "Maneno magumu"], 0),
+      "Maneno yanayosimilia sauti",
+      ["Silabi tata ni maneno yanayosimilia sauti."],
+    ),
+    q1(
+      "k3b-silabi-02",
+      "foundation",
+      "Silabi tata ya paka ni ipi?",
+      mcq(["ngurunga", "meo meo", "baa", "puu"], 1),
+      "meo meo",
+      ["Paka anasema meo meo."],
+    ),
+    q1(
+      "k3b-silabi-03",
+      "foundation",
+      "Silabi tata ya ng'ombe ni ipi?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 1),
+      "ngurunga",
+      ["Ng'ombe anasema ngurunga."],
+    ),
+    q1(
+      "k3b-silabi-04",
+      "foundation",
+      "Silabi tata ya kondoo ni ipi?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 2),
+      "baa",
+      ["Kondoo anasema baa."],
+    ),
+    q1(
+      "k3b-silabi-05",
+      "foundation",
+      "Silabi tata ya tarumbeta ni ipi?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 3),
+      "puu",
+      ["Tarumbeta inatoa sauti ya puu."],
+    ),
+    q1(
+      "k3b-silabi-06",
+      "foundation",
+      "Ni sentensi ipi inatumia silabi tata?",
+      mcq(
+        [
+          "Paka anasema meo meo",
+          "Paka anasema maneno",
+          "Paka anasema hadithi",
+          "Paka anasema shairi",
+        ],
+        0,
+      ),
+      "Paka anasema meo meo",
+      ["Silabi tata ni maneno yanayosimilia sauti."],
+    ),
+    q1(
+      "k3b-silabi-07",
+      "foundation",
+      "Silabi tata hutumiwa kuonyesha nini?",
+      mcq(["Sauti", "Rangi", "Umbo", "Smell"], 0),
+      "Sauti",
+      ["Silabi tata husaidia kusikia sauti."],
+    ),
+    q1(
+      "k3b-silabi-08",
+      "foundation",
+      "Ni silabi tata ipi ni ya paka?",
+      mcq(["ngurunga", "meo meo", "baa", "buu"], 1),
+      "meo meo",
+      ["Paka anasema meo meo."],
+    ),
+    q1(
+      "k3b-silabi-09",
+      "foundation",
+      "Ni sentensi ipi si silabi tata?",
+      mcq(
+        [
+          "Paka anasema meo meo",
+          "Ng'ombe anasema ngurunga",
+          "Kondoo anasema baa",
+          "Tarumbeta inatoa sauti ya puu",
+        ],
+        3,
+      ),
+      "Tarumbeta inatoa sauti ya puu",
+      ["Hii ni sentensi ya kawaida, si silabi tata."],
+    ),
+    q1(
+      "k3b-silabi-10",
+      "foundation",
+      "Silabi tata husaidia nini?",
+      mcq(["Kusikia sauti", "Kusoma kitabu", "Kuandika hadithi", "Kucheza mpira"], 0),
+      "Kusikia sauti",
+      ["Silabi tata husaidia kusikia sauti."],
+    ),
+    q1(
+      "k3b-silabi-11",
+      "standard",
+      "Tazama jedwali. Silabi tata ya paka ni ipi?",
+      mcq(["ngurunga", "meo meo", "baa", "puu"], 1),
+      "meo meo",
+      ["Paka anasema meo meo."],
+      table(
+        ["Kitu", "Silabi tata"],
+        [
+          ["Paka", "meo meo"],
+          ["Ng'ombe", "ngurunga"],
+          ["Kondoo", "baa"],
+          ["Tarumbeta", "puu"],
+        ],
+        "Silabi tata",
+      ),
+    ),
+    q1(
+      "k3b-silabi-12",
+      "standard",
+      "Tazama jedwali. Silabi tata ya ng'ombe ni ipi?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 1),
+      "ngurunga",
+      ["Ng'ombe anasema ngurunga."],
+      table(
+        ["Kitu", "Silabi tata"],
+        [
+          ["Paka", "meo meo"],
+          ["Ng'ombe", "ngurunga"],
+          ["Kondoo", "baa"],
+          ["Tarumbeta", "puu"],
+        ],
+        "Silabi tata",
+      ),
+    ),
+    q1(
+      "k3b-silabi-13",
+      "standard",
+      "Ni sentensi ipi inatumia silabi tata ya paka?",
+      mcq(
+        [
+          "Paka anasema meo meo",
+          "Paka anasema ngurunga",
+          "Paka anasema baa",
+          "Paka anasema puu",
+        ],
+        0,
+      ),
+      "Paka anasema meo meo",
+      ["Paka anasema meo meo."],
+    ),
+    q1(
+      "k3b-silabi-14",
+      "standard",
+      "Ni sentensi ipi inatumia silabi tata ya ng'ombe?",
+      mcq(
+        [
+          "Ng'ombe anasema ngurunga",
+          "Ng'ombe anasema meo meo",
+          "Ng'ombe anasema baa",
+          "Ng'ombe anasema puu",
+        ],
+        0,
+      ),
+      "Ng'ombe anasema ngurunga",
+      ["Ng'ombe anasema ngurunga."],
+    ),
+    q1(
+      "k3b-silabi-15",
+      "standard",
+      "Silabi tata hutumiwa vipi katika sentensi?",
+      mcq(["Kueleza sauti", "Kueleza rangi", "Kueleza umbo", "Kueleza ladha"], 0),
+      "Kueleza sauti",
+      ["Silabi tata hutumiwa kueleza sauti."],
+    ),
+    q1(
+      "k3b-silabi-16",
+      "standard",
+      "Ni silabi tata ipi ni ya tarumbeta?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 3),
+      "puu",
+      ["Tarumbeta inatoa sauti ya puu."],
+    ),
+    q1(
+      "k3b-silabi-17",
+      "standard",
+      "Tazama kifungu. Silabi tata gani imetumika?",
+      mcq(["meo meo", "ngurunga", "baa", "puu"], 0),
+      "meo meo",
+      ["Silabi tata ya paka ni meo meo."],
+      passage(
+        "prose",
+        ["Paka anasema meo meo."],
+        { title: "Silabi tata" },
+      ),
+    ),
+    q1(
+      "k3b-silabi-18",
+      "advanced",
+      "Kwa nini tunatumia silabi tata?",
+      mcq(
+        [
+          "Ili kufanya sentensi zetu kuwa na sauti",
+          "Ili kufanya sentensi zetu kuwa ndefu",
+          "Ili kufanya sentensi zetu kuwa ngumu",
+          "Ili kufanya sentensi zetu kuwa fupi",
+        ],
+        0,
+      ),
+      "Ili kufanya sentensi zetu kuwa na sauti",
+      ["Silabi tata husaidia kusikia sauti."],
+    ),
+    q1(
+      "k3b-silabi-19",
+      "advanced",
+      "Andika sentensi moja kwa kutumia silabi tata ya paka.",
+      text([
+        "Paka anasema meo meo",
+        "paka anasema meo meo",
+        "Paka anasema ngurunga",
+        "paka anasema ngurunga",
+      ]),
+      "e.g. Paka anasema meo meo.",
+      ["Silabi tata ya paka ni meo meo."],
+    ),
+  ],
+});
+
+/* ------------------------------------------------------------------ */
+/* Sub-strand 3: Maisha na Utamaduni                                     */
+/* ------------------------------------------------------------------ */
+
+const umaskiniUtajiriConcept = makeConcept({
+  slug: "umaskini-na-utajiri",
+  title: "Umaskini na Utajiri",
+  summary:
+    "Umaskini ni kukosa mahitaji ya msingi. Utajiri ni kuwa na mali nyingi na mahitaji yote. Jifunze maneno yanayohusiana na umaskini na utajiri.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya umaskini na utajiri",
+      "Kujua maneno yanayohusiana na umaskini na utajiri",
+      "Kutumia maneno ya umaskini na utajiri katika sentensi",
+    ],
+    explanation: [
+      "Umaskini ni hali ya kukosa mahitaji ya msingi kama chakula, mavazi na makazi. Mtajiri ni mtu ana mali nyingi na anaweza kupata mahitaji yake yote. Maskini ni mtu hana mali nyingi na hukosa mahitaji yake.",
+      "Maneno yanayohusiana na umaskini na utajiri ni: tajiri (ana mali nyingi), maskini (hana mali nyingi), shamba (mahali pa kulima), soko (mahali pa kununua na kuuza), riziki (kazi na mapato), akiba (hifadhi ya chakula), na amani (hali ya furaha na amani).",
+      "Tunapotumia maneno ya umaskini na utajiri, tunafanya sentensi zetu kuwa na maana. Kwa mfano 'Mtajiri ana shamba kubwa' au 'Maskini hana chakula cha kutosha'. Maneno haya husaidia kuelewa hali ya watu.",
+      "Tazama jedwali la maneno ya umaskini na utajiri. Utajua kutambua na kutumia maneno haya. Kumbuka: umaskini ni kukosa mahitaji; utajiri ni kuwa na mali nyingi.",
+    ],
+    keyFacts: [
+      { title: "Umaskini", statement: "Hali ya kukosa mahitaji ya msingi." },
+      { title: "Utajiri", statement: "Hali ya kuwa na mali nyingi na mahitaji yote." },
+      { title: "Tajiri", statement: "Mtu ana mali nyingi." },
+      { title: "Maskini", statement: "Mtu hana mali nyingi." },
+      { title: "Soko", statement: "Mahali pa kununua na kuuza." },
+    ],
+    workedExample: {
+      problem: "Eleza tofauti kati ya tajiri na maskini.",
+      steps: [
+        "Tajiri ni mtu ana mali nyingi na anaweza kupata mahitaji yake yote.",
+        "Maskini ni mtu hana mali nyingi na hukosa mahitaji yake.",
+      ],
+      answer: "Tajiri ana mali nyingi; maskini hana mali nyingi.",
+    },
+    commonMistakes: [
+      "Kuchanganya umaskini na utajiri",
+      "Kuchanganya tajiri na maskini",
+      "Kusahau maneno ya soko na shamba",
+      "Kutoa sentensi zisizo na maana",
+    ],
+    realLifeLink:
+      "Unapozungumza kuhusu hali ya watu na mahitaji yao, unatumia maneno ya umaskini na utajiri.",
+    diagrams: [
+      table(
+        ["Neno", "Maana", "Mfano"],
+        [
+          ["Tajiri", "Ana mali nyingi", "Mtajiri ana shamba kubwa"],
+          ["Maskini", "Hana mali nyingi", "Maskini hana chakula cha kutosha"],
+          ["Shamba", "Mahali pa kulima", "Shamba ni kubwa"],
+          ["Soko", "Mahali pa kununua na kuuza", "Soko ni pennylane"],
+          ["Riziki", "Kazi na mapato", "Riziki ni muhimu"],
+        ],
+        "Maneno ya umaskini na utajiri",
+      ),
+      passage(
+        "prose",
+        [
+          "Mtajiri ana shamba kubwa na anaweza kupata mahitaji yake yote.",
+          "Maskini hana mali nyingi na hukosa mahitaji yake.",
+          "Shamba ni mahali pa kulima na kupata riziki.",
+        ],
+        { title: "Umaskini na Utajiri" },
+      ),
+      img(
+        LANG_IMG.market,
+        "Soko la watu",
+        "Soko ni mahali pa kununua na kuuza.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Umaskini",
+      statement: "Umaskini ni hali ya kukosa mahitaji ya msingi.",
+    },
+    {
+      kind: "definition",
+      title: "Utajiri",
+      statement: "Utajiri ni hali ya kuwa na mali nyingi na mahitaji yote.",
+    },
+    {
+      kind: "convention",
+      title: "Maneno",
+      statement: "Maneno ya umaskini na utajiri ni tajiri, maskini, shamba, soko, riziki.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-umaskini-01",
+      "foundation",
+      "Umaskini ni nini?",
+      mcq(["Hali ya kukosa mahitaji", "Hali ya kuwa na mali", "Hali ya furaha", "Hali ya ugomvi"], 0),
+      "Hali ya kukosa mahitaji",
+      ["Umaskini ni hali ya kukosa mahitaji."],
+    ),
+    q1(
+      "k3b-umaskini-02",
+      "foundation",
+      "Utajiri ni nini?",
+      mcq(["Hali ya kuwa na mali nyingi", "Hali ya kukosa mahitaji", "Hali ya hasira", "Hali ya uchovu"], 0),
+      "Hali ya kuwa na mali nyingi",
+      ["Utajiri ni hali ya kuwa na mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-03",
+      "foundation",
+      "Tajiri ni nani?",
+      mcq(["Mtu ana mali nyingi", "Mtu hana mali", "Mtu mchungu", "Mtu mchoyo"], 0),
+      "Mtu ana mali nyingi",
+      ["Tajiri ni mtu ana mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-04",
+      "foundation",
+      "Maskini ni nani?",
+      mcq(["Mtu ana mali nyingi", "Mtu hana mali nyingi", "Mtu mchoyo", "Mtu mrefu"], 1),
+      "Mtu hana mali nyingi",
+      ["Maskini ni mtu hana mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-05",
+      "foundation",
+      "Shamba ni nini?",
+      mcq(["Mahali pa kulima", "Mahali pa kuchezwa", "Mahali pa kusoma", "Mahali pa kulala"], 0),
+      "Mahali pa kulima",
+      ["Shamba ni mahali pa kulima."],
+    ),
+    q1(
+      "k3b-umaskini-06",
+      "foundation",
+      "Soko ni nini?",
+      mcq(["Mahali pa kununua na kuuza", "Mahali pa kulima", "Mahali pa kusoma", "Mahali pa kulala"], 0),
+      "Mahali pa kununua na kuuza",
+      ["Soko ni mahali pa kununua na kuuza."],
+    ),
+    q1(
+      "k3b-umaskini-07",
+      "foundation",
+      "Riziki ni nini?",
+      mcq(["Kazi na mapato", "Chakula", "Mali", "Amani"], 0),
+      "Kazi na mapato",
+      ["Riziki ni kazi na mapato."],
+    ),
+    q1(
+      "k3b-umaskini-08",
+      "foundation",
+      "Ni sentensi ipi inaonyesha umaskini?",
+      mcq(
+        [
+          "Maskini hana chakula cha kutosha",
+          "Tajiri ana shamba kubwa",
+          "Mtajiri ana mali nyingi",
+          "Soko ni pennylane",
+        ],
+        0,
+      ),
+      "Maskini hana chakula cha kutosha",
+      ["Umaskini ni kukosa mahitaji."],
+    ),
+    q1(
+      "k3b-umaskini-09",
+      "foundation",
+      "Ni sentensi ipi inaonyesha utajiri?",
+      mcq(
+        [
+          "Mtajiri ana shamba kubwa",
+          "Maskini hana chakula",
+          "Maskini hana mali",
+          "Umaskini ni-important",
+        ],
+        0,
+      ),
+      "Mtajiri ana shamba kubwa",
+      ["Utajiri ni kuwa na mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-10",
+      "foundation",
+      "Ni neno gani linamaanisha 'ana mali nyingi'?",
+      mcq(["Maskini", "Tajiri", "Shamba", "Soko"], 1),
+      "Tajiri",
+      ["Tajiri ni mtu ana mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-11",
+      "standard",
+      "Tazama jedwali. Neno 'Soko' lina maana gani?",
+      mcq(["Mahali pa kulima", "Mahali pa kununua na kuuza", "Mahali pa kusoma", "Mahali pa kulala"], 1),
+      "Mahali pa kununua na kuuza",
+      ["Soko ni mahali pa kununua na kuuza."],
+      table(
+        ["Neno", "Maana"],
+        [
+          ["Tajiri", "Ana mali nyingi"],
+          ["Maskini", "Hana mali nyingi"],
+          ["Shamba", "Mahali pa kulima"],
+          ["Soko", "Mahali pa kununua na kuuza"],
+          ["Riziki", "Kazi na mapato"],
+        ],
+        "Maneno ya umaskini na utajiri",
+      ),
+    ),
+    q1(
+      "k3b-umaskini-12",
+      "standard",
+      "Tazama jedwali. Neno 'Shamba' lina maana gani?",
+      mcq(["Mahali pa kulima", "Mahali pa kununua", "Mahali pa kusoma", "Mahali pa kulala"], 0),
+      "Mahali pa kulima",
+      ["Shamba ni mahali pa kulima."],
+      table(
+        ["Neno", "Maana"],
+        [
+          ["Tajiri", "Ana mali nyingi"],
+          ["Maskini", "Hana mali nyingi"],
+          ["Shamba", "Mahali pa kulima"],
+          ["Soko", "Mahali pa kununua na kuuza"],
+          ["Riziki", "Kazi na mapato"],
+        ],
+        "Maneno ya umaskini na utajiri",
+      ),
+    ),
+    q1(
+      "k3b-umaskini-13",
+      "standard",
+      "Ni sentensi ipi inatumia 'tajiri' kwa usahihi?",
+      mcq(
+        [
+          "Tajiri ana mali nyingi",
+          "Tajiri hana mali",
+          "Tajiri ni maskini",
+          "Tajiri ni mchoyo",
+        ],
+        0,
+      ),
+      "Tajiri ana mali nyingi",
+      ["Tajiri ni mtu ana mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-14",
+      "standard",
+      "Ni sentensi ipi inatumia 'maskini' kwa usahihi?",
+      mcq(
+        [
+          "Maskini ana mali nyingi",
+          "Maskini hana mali nyingi",
+          "Maskini ni tajiri",
+          "Maskini ni mfupi",
+        ],
+        1,
+      ),
+      "Maskini hana mali nyingi",
+      ["Maskini ni mtu hana mali nyingi."],
+    ),
+    q1(
+      "k3b-umaskini-15",
+      "standard",
+      "Ni sentensi ipi si ya umaskini na utajiri?",
+      mcq(
+        [
+          "Tajiri ana shamba",
+          "Maskini hana chakula",
+          "Soko ni pennylane",
+          "Riziki ni muhimu",
+        ],
+        2,
+      ),
+      "Soko ni pennylane",
+      ["Hii si ya umaskini na utajiri."],
+    ),
+    q1(
+      "k3b-umaskini-16",
+      "standard",
+      "Ni sentensi ipi inaonyesha riziki?",
+      mcq(
+        [
+          "Riziki ni kazi na mapato",
+          "Riziki ni chakula",
+          "Riziki ni mali",
+          "Riziki ni amani",
+        ],
+        0,
+      ),
+      "Riziki ni kazi na mapato",
+      ["Riziki ni kazi na mapato."],
+    ),
+    q1(
+      "k3b-umaskini-17",
+      "standard",
+      "Tazama kifungu. Mtajiri ana nini?",
+      mcq(["Mali nyingi", "Mali chache", "Haina mali", "Mali isiyo na maana"], 0),
+      "Mali nyingi",
+      ["Mtajiri ana mali nyingi."],
+      passage(
+        "prose",
+        ["Mtajiri ana shamba kubwa na anaweza kupata mahitaji yake yote."],
+        { title: "Utajiri" },
+      ),
+    ),
+    q1(
+      "k3b-umaskini-18",
+      "advanced",
+      "Kwa nini umaskini ni tatizo la jamii?",
+      mcq(
+        [
+          "Kwa sababu watu hukosa mahitaji ya msingi",
+          "Kwa sababu watu ni wabaya",
+          "Kwa sababu watu ni wazuri",
+          "Kwa sababu watu ni wachovu",
+        ],
+        0,
+      ),
+      "Kwa sababu watu hukosa mahitaji ya msingi",
+      ["Umaskini ni tatizo kwa sababu watu hukosa mahitaji."],
+    ),
+    q1(
+      "k3b-umaskini-19",
+      "advanced",
+      "Andika sentensi moja kwa kutumia 'tajiri' au 'maskini'.",
+      text([
+        "Tajiri ana mali nyingi",
+        "tajiri ana mali nyingi",
+        "Maskini hana mali nyingi",
+        "maskini hana mali nyingi",
+      ]),
+      "e.g. Tajiri ana mali nyingi.",
+      ["Tajiri ni mtu ana mali nyingi; maskini ni mtu hana mali nyingi."],
+    ),
+  ],
+});
+
+const burudaniUtamaduniConcept = makeConcept({
+  slug: "burudani-na-utamaduni",
+  title: "Burudani, Utamaduni na Shukrani",
+  summary:
+    "Burudani ni shughuli za kupumzika. Utamaduni ni desturi za jamii. Afadhali ni shukrani. Jifunze maneno na dhana hizi.",
+  lesson: {
+    objectives: [
+      "Kueleza maana ya burudani na utamaduni",
+      "Kueleza maana ya afadhali",
+      "Kujua maneno yanayohusiana na burudani, utamaduni na shukrani",
+      "Kutumia maneno haya katika sentensi",
+    ],
+    explanation: [
+      "Burudani ni shughuli za kupumzika na kufurahia. Burudani ni michezo, muziki, hadithi, ngoma, sherehe na karamu. Burudani husaidia kupumzika na kufurahi.",
+      "Utamaduni ni desturi na mila za jamii. Utamaduni wa Kenya ni tajiri na una tamaduni nyingi: ngoma za jadi, chakula cha kienyeji, mavazi ya jadi, hadithi za wazee na tamaduni za kabila. Utamaduni hufundisha maadili na hifadhi historia.",
+      "Afadhali ni shukrani. Tunaposema 'afadhali' tunamaanisha tunashukuru. Tunatumia maneno kama 'asante', 'shukrani' na 'afadhali' kuonyesha shukrani. Afadhali ni muhimu katika mahusiano.",
+      "Tazama jedwali la maneno ya burudani, utamaduni na shukrani. Utajua kutambua na kutumia maneno haya. Kumbuka: burudani ni kupumzika; utamaduni ni desturi; afadhali ni shukrani.",
+    ],
+    keyFacts: [
+      { title: "Burudani", statement: "Shughuli za kupumzika na kufurahia." },
+      { title: "Utamaduni", statement: "Desturi na mila za jamii." },
+      { title: "Afadhali", statement: "Shukrani." },
+      { title: "Michezo", statement: "Shughuli za michezo kama mpira na mbolea." },
+      { title: "Ngoma", statement: "Aina ya burudani ya jadi." },
+    ],
+    workedExample: {
+      problem: "Eleza tofauti kati ya burudani na utamaduni.",
+      steps: [
+        "Burudani ni shughuli za kupumzika kama michezo na muziki.",
+        "Utamaduni ni desturi na mila za jamii kama ngoma za jadi na chakula cha kienyeji.",
+      ],
+      answer: "Burudani ni kupumzika; utamaduni ni desturi za jamii.",
+    },
+    commonMistakes: [
+      "Kuchanganya burudani na utamaduni",
+      "Kuchanganya afadhali na shukrani",
+      "Kusahau maneno ya michezo na ngoma",
+      "Kutoa sentensi zisizo na maana",
+    ],
+    realLifeLink:
+      "Unaposherehe tamaduni, kucheza michezo au kuonyesha shukrani, unatumia maneno haya.",
+    diagrams: [
+      table(
+        ["Neno", "Maana", "Mfano"],
+        [
+          ["Burudani", "Shughuli za kupumzika", "Michezo na muziki"],
+          ["Utamaduni", "Desturi za jamii", "Ngoma za jadi"],
+          ["Afadhali", "Shukrani", "Asante sana"],
+          ["Michezo", "Shughuli za michezo", "Mpira na mbolea"],
+          ["Sherehe", "Kusanyika kufurahi", "Sherehe ya tamaduni"],
+        ],
+        "Maneno ya burudani, utamaduni na shukrani",
+      ),
+      passage(
+        "prose",
+        [
+          "Burudani ni shughuli za kupumzika na kufurahia.",
+          "Utamaduni ni desturi na mila za jamii.",
+          "Afadhali ni shukrani tunayompa wengine.",
+        ],
+        { title: "Burudani, Utamaduni na Shukrani" },
+      ),
+      img(
+        LANG_IMG.meeting,
+        "Watu wakiangalia mkutano",
+        "Sherehe ni aina ya burudani na utamaduni.",
+      ),
+    ],
+  },
+  principles: [
+    {
+      kind: "definition",
+      title: "Burudani",
+      statement: "Burudani ni shughuli za kupumzika na kufurahia.",
+    },
+    {
+      kind: "definition",
+      title: "Utamaduni",
+      statement: "Utamaduni ni desturi na mila za jamii.",
+    },
+    {
+      kind: "definition",
+      title: "Afadhali",
+      statement: "Afadhali ni shukrani.",
+    },
+    {
+      kind: "convention",
+      title: "Matumizi",
+      statement: "Burudani, utamaduni na afadhali hutumiwa katika mazungumzo na maandishi.",
+    },
+  ],
+  questions: [
+    q1(
+      "k3b-utamaduni-01",
+      "foundation",
+      "Burudani ni nini?",
+      mcq(["Shughuli za kupumzika", "Shughuli za kazi", "Shughuli za kusoma", "Shughuli za kuandika"], 0),
+      "Shughuli za kupumzika",
+      ["Burudani ni shughuli za kupumzika."],
+    ),
+    q1(
+      "k3b-utamaduni-02",
+      "foundation",
+      "Utamaduni ni nini?",
+      mcq(["Desturi za jamii", "Michezo", "Sherehe", "Muziki"], 0),
+      "Desturi za jamii",
+      ["Utamaduni ni desturi za jamii."],
+    ),
+    q1(
+      "k3b-utamaduni-03",
+      "foundation",
+      "Afadhali ni nini?",
+      mcq(["Shukrani", "Hasira", "Uchovu", "Uoga"], 0),
+      "Shukrani",
+      ["Afadhali ni shukrani."],
+    ),
+    q1(
+      "k3b-utamaduni-04",
+      "foundation",
+      "Michezo ni nini?",
+      mcq(["Shughuli za michezo", "Shughuli za kupumzika", "Desturi za jamii", "Shukrani"], 0),
+      "Shughuli za michezo",
+      ["Michezo ni shughuli za michezo."],
+    ),
+    q1(
+      "k3b-utamaduni-05",
+      "foundation",
+      "Ngoma ni nini?",
+      mcq(["Aina ya burudani ya jadi", "Aina ya kazi", "Aina ya chakula", "Aina ya mavazi"], 0),
+      "Aina ya burudani ya jadi",
+      ["Ngoma ni aina ya burudani ya jadi."],
+    ),
+    q1(
+      "k3b-utamaduni-06",
+      "foundation",
+      "Sherehe ni nini?",
+      mcq(["Kusanyika kufurahi", "Kusoma kitabu", "Kuandika hadithi", "Kufanya kazi"], 0),
+      "Kusanyika kufurahi",
+      ["Sherehe ni kusanyika kufurahi."],
+    ),
+    q1(
+      "k3b-utamaduni-07",
+      "foundation",
+      "Ni sentensi ipi ni ya burudani?",
+      mcq(
+        [
+          "Michezo ni burudani",
+          "Utamaduni ni desturi",
+          "Afadhali ni shukrani",
+          "Soko ni mahali pa kununua",
+        ],
+        0,
+      ),
+      "Michezo ni burudani",
+      ["Michezo ni burudani."],
+    ),
+    q1(
+      "k3b-utamaduni-08",
+      "foundation",
+      "Ni sentensi ipi ni ya utamaduni?",
+      mcq(
+        [
+          "Ngoma ni aina ya burudani ya jadi",
+          "Michezo ni burudani",
+          "Afadhali ni shukrani",
+          "Soko ni mahali pa kununua",
+        ],
+        0,
+      ),
+      "Ngoma ni aina ya burudani ya jadi",
+      ["Ngoma ni aina ya burudani ya jadi."],
+    ),
+    q1(
+      "k3b-utamaduni-09",
+      "foundation",
+      "Ni sentensi ipi ni ya afadhali?",
+      mcq(
+        [
+          "Afadhali ni shukrani",
+          "Burudani ni kupumzika",
+          "Utamaduni ni desturi",
+          "Michezo ni burudani",
+        ],
+        0,
+      ),
+      "Afadhali ni shukrani",
+      ["Afadhali ni shukrani."],
+    ),
+    q1(
+      "k3b-utamaduni-10",
+      "foundation",
+      "Ni neno gani linamaanisha 'shukrani'?",
+      mcq(["Afadhali", "Burudani", "Utamaduni", "Michezo"], 0),
+      "Afadhali",
+      ["Afadhali ni shukrani."],
+    ),
+    q1(
+      "k3b-utamaduni-11",
+      "standard",
+      "Tazama jedwali. Neno 'Burudani' lina maana gani?",
+      mcq(["Shughuli za kupumzika", "Desturi za jamii", "Shukrani", "Michezo"], 0),
+      "Shughuli za kupumzika",
+      ["Burudani ni shughuli za kupumzika."],
+      table(
+        ["Neno", "Maana"],
+        [
+          ["Burudani", "Shughuli za kupumzika"],
+          ["Utamaduni", "Desturi za jamii"],
+          ["Afadhali", "Shukrani"],
+          ["Michezo", "Shughuli za michezo"],
+          ["Sherehe", "Kusanyika kufurahi"],
+        ],
+        "Maneno ya burudani, utamaduni na shukrani",
+      ),
+    ),
+    q1(
+      "k3b-utamaduni-12",
+      "standard",
+      "Tazama jedwali. Neno 'Utamaduni' lina maana gani?",
+      mcq(["Desturi za jamii", "Shughuli za kupumzika", "Shukrani", "Michezo"], 0),
+      "Desturi za jamii",
+      ["Utamaduni ni desturi za jamii."],
+      table(
+        ["Neno", "Maana"],
+        [
+          ["Burudani", "Shughuli za kupumzika"],
+          ["Utamaduni", "Desturi za jamii"],
+          ["Afadhali", "Shukrani"],
+          ["Michezo", "Shughuli za michezo"],
+          ["Sherehe", "Kusanyika kufurahi"],
+        ],
+        "Maneno ya burudani, utamaduni na shukrani",
+      ),
+    ),
+    q1(
+      "k3b-utamaduni-13",
+      "standard",
+      "Ni sentensi ipi inatumia 'burudani' kwa usahihi?",
+      mcq(
+        [
+          "Burudani ni shughuli za kupumzika",
+          "Burudani ni desturi",
+          "Burudani ni shukrani",
+          "Burudani ni kazi",
+        ],
+        0,
+      ),
+      "Burudani ni shughuli za kupumzika",
+      ["Burudani ni shughuli za kupumzika."],
+    ),
+    q1(
+      "k3b-utamaduni-14",
+      "standard",
+      "Ni sentensi ipi inatumia 'utamaduni' kwa usahihi?",
+      mcq(
+        [
+          "Utamaduni ni desturi za jamii",
+          "Utamaduni ni burudani",
+          "Utamaduni ni shukrani",
+          "Utamaduni ni michezo",
+        ],
+        0,
+      ),
+      "Utamaduni ni desturi za jamii",
+      ["Utamaduni ni desturi za jamii."],
+    ),
+    q1(
+      "k3b-utamaduni-15",
+      "standard",
+      "Ni sentensi ipi si ya burudani, utamaduni na shukrani?",
+      mcq(
+        [
+          "Burudani ni kupumzika",
+          "Utamaduni ni desturi",
+          "Afadhali ni shukrani",
+          "Soko ni mahali pa kununua",
+        ],
+        3,
+      ),
+      "Soko ni mahali pa kununua",
+      ["Hii si ya burudani, utamaduni na shukrani."],
+    ),
+    q1(
+      "k3b-utamaduni-16",
+      "standard",
+      "Ni sentensi ipi inaonyesha afadhali?",
+      mcq(
+        [
+          "Afadhali ni shukrani",
+          "Burudani ni kupumzika",
+          "Utamaduni ni desturi",
+          "Michezo ni burudani",
+        ],
+        0,
+      ),
+      "Afadhali ni shukrani",
+      ["Afadhali ni shukrani."],
+    ),
+    q1(
+      "k3b-utamaduni-17",
+      "standard",
+      "Ni sentensi ipi inaonyesha utamaduni?",
+      mcq(
+        [
+          "Ngoma ni aina ya burudani ya jadi",
+          "Michezo ni burudani",
+          "Afadhali ni shukrani",
+          "Soko ni mahali pa kununua",
+        ],
+        0,
+      ),
+      "Ngoma ni aina ya burudani ya jadi",
+      ["Ngoma ni aina ya burudani ya jadi."],
+    ),
+    q1(
+      "k3b-utamaduni-18",
+      "advanced",
+      "Kwa nini utamaduni ni muhimu kwa jamii?",
+      mcq(
+        [
+          "Kwa sababu hufundisha maadili na kuhifadhi historia",
+          "Kwa sababu ni fupi",
+          "Kwa sababu ni rahisi",
+          "Kwa sababu ni ya kigeni",
+        ],
+        0,
+      ),
+      "Kwa sababu hufundisha maadili na kuhifadhi historia",
+      ["Utamaduni ni muhimu kwa sababu hufundisha maadili."],
+    ),
+    q1(
+      "k3b-utamaduni-19",
+      "advanced",
+      "Andika sentensi moja kwa kutumia 'afadhali' au 'utamaduni'.",
+      text([
+        "Afadhali ni shukrani",
+        "afadhali ni shukrani",
+        "Utamaduni ni desturi za jamii",
+        "utamaduni ni desturi za jamii",
+      ]),
+      "e.g. Afadhali ni shukrani.",
+      ["Afadhali ni shukrani; utamaduni ni desturi za jamii."],
+    ),
+  ],
+});
+
+/* ------------------------------------------------------------------ */
+/* Strand                                                              */
+/* ------------------------------------------------------------------ */
+
+export const kiswahili3ExpandB: StrandSeed = {
+  slug: "fasihi-na-utamaduni",
+  title: "Fasihi na Utamaduni",
+  subStrands: [
+    {
+      slug: "fasihi-ya-mdomo",
+      title: "Fasihi ya Mdomo",
+      description: "Hadithi simulizi na methali.",
+      concepts: [hadithiSimuliziConcept, methaliConcept],
+    },
+    {
+      slug: "lugha-na-maelezo",
+      title: "Lugha na Maelezo",
+      description: "Maelezo ya picha na silabi tata.",
+      concepts: [maelezoPichaConcept, silabiTataConcept],
+    },
+    {
+      slug: "maisha-ya-jamii",
+      title: "Maisha ya Jamii",
+      description: "Umaskini, utajiri, burudani, utamaduni na shukrani.",
+      concepts: [umaskiniUtajiriConcept, burudaniUtamaduniConcept],
+    },
+  ],
+};

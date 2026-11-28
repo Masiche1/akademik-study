@@ -1,0 +1,1578 @@
+{
+  "mathematics": {
+    "title": "Mathematics",
+    "subtitle": "Number, structure, space, uncertainty and mathematical modelling",
+    "purpose": "Build fluent, flexible mathematical thinkers who can reason quantitatively, justify methods, model unfamiliar situations and communicate precise solutions.",
+    "project": "Design a fair, data-informed school improvement proposal using surveys, ratios, geometry, budgets and statistical claims.",
+    "strands": [
+      "Number and operations",
+      "Algebra and functions",
+      "Geometry and measurement",
+      "Statistics and probability",
+      "Mathematical reasoning and modelling"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Counting, cardinality and comparison to 20; sorting and repeating patterns"
+        },
+        {
+          "n": 2,
+          "title": "Shapes, position, length, capacity and informal measurement"
+        },
+        {
+          "n": 3,
+          "title": "Representing simple data with objects and picture graphs"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Place value to 100; addition and subtraction strategies; equal groups"
+        },
+        {
+          "n": 2,
+          "title": "2D/3D shapes, composing shapes, time and length"
+        },
+        {
+          "n": 3,
+          "title": "Tally charts, picture graphs and explaining patterns"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Place value to 1,000; regrouping; foundations of multiplication, division and fractions"
+        },
+        {
+          "n": 2,
+          "title": "Arrays, equal groups, perimeter intuition, money and time"
+        },
+        {
+          "n": 3,
+          "title": "Measurement with standard units; picture/bar graphs and simple data questions"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Multi-digit operations; multiplication/division facts; unit fractions and equivalence"
+        },
+        {
+          "n": 2,
+          "title": "Area, perimeter, angles, polygons and coordinate-grid introduction"
+        },
+        {
+          "n": 3,
+          "title": "Scaled graphs, measurement conversion and one-/two-step problems"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Multi-digit multiplication/division; factors, multiples, fraction operations"
+        },
+        {
+          "n": 2,
+          "title": "Equivalent fractions, decimals, place value; angles, symmetry and classification"
+        },
+        {
+          "n": 3,
+          "title": "Area/perimeter, measurement conversion, line plots and multi-step modelling"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Operations with fractions/decimals; ratios as comparison; numerical expressions"
+        },
+        {
+          "n": 2,
+          "title": "Volume, coordinate plane, properties of 2D/3D figures and unit conversion"
+        },
+        {
+          "n": 3,
+          "title": "Mean as fair share, data displays, probability language and financial numeracy"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Rational numbers, ratios, rates, percentages and expressions"
+        },
+        {
+          "n": 2,
+          "title": "One-variable equations/inequalities; area, surface area and volume"
+        },
+        {
+          "n": 3,
+          "title": "Statistical distributions, centre/spread, sampling and probability experiments"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Proportional relationships, percent change, rational operations"
+        },
+        {
+          "n": 2,
+          "title": "Linear expressions/equations, inequalities, scale drawings and circles"
+        },
+        {
+          "n": 3,
+          "title": "Random sampling, comparative statistics, compound events and modelling"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Integer exponents, scientific notation, roots and real-number reasoning"
+        },
+        {
+          "n": 2,
+          "title": "Linear functions, systems, transformations, Pythagorean theorem and volume"
+        },
+        {
+          "n": 3,
+          "title": "Bivariate data, scatter plots, trend lines and geometric proof foundations"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Algebraic manipulation, quadratics, polynomials and equations"
+        },
+        {
+          "n": 2,
+          "title": "Functions, coordinate geometry, similarity, trigonometry foundations"
+        },
+        {
+          "n": 3,
+          "title": "Descriptive statistics, probability models and mathematical communication"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Advanced functions: linear, quadratic, exponential and inverse relationships"
+        },
+        {
+          "n": 2,
+          "title": "Trigonometry, vectors/geometry, sequences and introductory logarithms"
+        },
+        {
+          "n": 3,
+          "title": "Statistical inference foundations, conditional probability and optimisation"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Functions and transformations; advanced trigonometry; sequences and series"
+        },
+        {
+          "n": 2,
+          "title": "Differentiation foundations, rates of change, vectors and analytic geometry"
+        },
+        {
+          "n": 3,
+          "title": "Probability distributions, statistical inference and modelling with technology"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Differential and integral calculus; optimisation and differential modelling"
+        },
+        {
+          "n": 2,
+          "title": "Complex numbers, matrices, advanced vectors and mathematical structures"
+        },
+        {
+          "n": 3,
+          "title": "Statistical reasoning, regression, uncertainty, modelling investigation and proof"
+        }
+      ]
+    }
+  },
+  "physics": {
+    "title": "Physics",
+    "subtitle": "Matter, motion, energy, fields, waves and the physical universe",
+    "purpose": "Develop evidence-based explanations of physical phenomena through observation, mathematical models, controlled experimentation and engineering applications.",
+    "project": "Build and test an energy-transfer model; calculate efficiency and explain losses using evidence.",
+    "strands": [
+      "Scientific inquiry and measurement",
+      "Mechanics and forces",
+      "Energy, thermal physics and matter",
+      "Waves, sound and light",
+      "Electricity, magnetism and modern physics"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Observe and describe motion, pushes and pulls, light and sound"
+        },
+        {
+          "n": 2,
+          "title": "Explore hot/cold, floating/sinking and material properties"
+        },
+        {
+          "n": 3,
+          "title": "Use simple fair comparisons and picture records"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Position, direction, speed language and changes in motion"
+        },
+        {
+          "n": 2,
+          "title": "Light sources, shadows, sound vibration and hearing safety"
+        },
+        {
+          "n": 3,
+          "title": "Heating/cooling observations and simple material tests"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Forces, friction, magnets and simple machines"
+        },
+        {
+          "n": 2,
+          "title": "Light, reflection, sound pitch and vibration"
+        },
+        {
+          "n": 3,
+          "title": "Temperature, states of matter and safe investigation routines"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Balanced/unbalanced forces; gravity and friction"
+        },
+        {
+          "n": 2,
+          "title": "Energy in everyday devices; heat transfer observations"
+        },
+        {
+          "n": 3,
+          "title": "Simple circuits, conductors/insulators and measurement tables"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Motion patterns, forces and introductory data graphs"
+        },
+        {
+          "n": 2,
+          "title": "Electrical circuits, switches, series-path reasoning and safety"
+        },
+        {
+          "n": 3,
+          "title": "Sound/light properties, reflection and energy transfer"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Mass, weight, gravity, friction and simple machines"
+        },
+        {
+          "n": 2,
+          "title": "Energy transfer, conservation idea, thermal insulation"
+        },
+        {
+          "n": 3,
+          "title": "Electricity, magnets, renewable energy and fair tests"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Measurement, units, uncertainty and graph interpretation"
+        },
+        {
+          "n": 2,
+          "title": "Speed, distance-time graphs, forces and pressure"
+        },
+        {
+          "n": 3,
+          "title": "Particle model, heat transfer and energy stores"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Acceleration, resultant forces, Newtonian ideas qualitatively"
+        },
+        {
+          "n": 2,
+          "title": "Work, power, energy transfers and efficiency"
+        },
+        {
+          "n": 3,
+          "title": "Waves, sound, reflection/refraction and basic circuits"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Newton's laws, momentum concepts and pressure in fluids"
+        },
+        {
+          "n": 2,
+          "title": "Thermal energy, specific heat concept and particle explanation"
+        },
+        {
+          "n": 3,
+          "title": "Electric circuits, resistance, electromagnets and wave behaviour"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Kinematics, vectors, acceleration and motion graphs"
+        },
+        {
+          "n": 2,
+          "title": "Forces, equilibrium, moments, work, energy and power"
+        },
+        {
+          "n": 3,
+          "title": "Wave properties, sound, light, refraction and lenses"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Momentum, impulse, circular motion and gravitation"
+        },
+        {
+          "n": 2,
+          "title": "Electricity: current, potential difference, resistance and circuit laws"
+        },
+        {
+          "n": 3,
+          "title": "Thermal physics, gas behaviour and energy efficiency"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Advanced mechanics, projectiles, energy and momentum conservation"
+        },
+        {
+          "n": 2,
+          "title": "Electric fields, magnetic fields, induction and electromagnetic applications"
+        },
+        {
+          "n": 3,
+          "title": "Superposition, interference, diffraction and quantum evidence"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Oscillations, circular motion, gravitation and fields"
+        },
+        {
+          "n": 2,
+          "title": "Thermodynamics, entropy concepts and kinetic theory"
+        },
+        {
+          "n": 3,
+          "title": "Atomic/nuclear physics, photoelectric effect, relativity concepts and experimental design"
+        }
+      ]
+    }
+  },
+  "chemistry": {
+    "title": "Chemistry",
+    "subtitle": "Composition, structure, properties and transformation of matter",
+    "purpose": "Enable learners to explain material behaviour at observable, particulate and symbolic levels, carry out safe practical work and use quantitative chemical reasoning.",
+    "project": "Investigate a material or water-quality question using safe tests, separation methods and evidence-based recommendations.",
+    "strands": [
+      "Laboratory practice and measurement",
+      "Matter, particles and atomic structure",
+      "Periodic patterns and bonding",
+      "Chemical reactions and quantitative chemistry",
+      "Organic, environmental and applied chemistry"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Sort materials by observable properties; solids and liquids"
+        },
+        {
+          "n": 2,
+          "title": "Mixing, dissolving and changes observed in everyday materials"
+        },
+        {
+          "n": 3,
+          "title": "Safe handling: never taste, smell directly or mix unknown substances"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Materials and their uses; absorbent, flexible, hard and magnetic"
+        },
+        {
+          "n": 2,
+          "title": "Heating/cooling observations and reversible changes"
+        },
+        {
+          "n": 3,
+          "title": "Record before/after observations using drawings and words"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Solids, liquids, gases through observable models"
+        },
+        {
+          "n": 2,
+          "title": "Dissolving, mixtures and simple separation by sieving/filtering"
+        },
+        {
+          "n": 3,
+          "title": "Fair tests of material properties and safe laboratory behaviour"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Particle model introduction; states and changes of state"
+        },
+        {
+          "n": 2,
+          "title": "Solutions, solubility observations and filtration/evaporation"
+        },
+        {
+          "n": 3,
+          "title": "Identify evidence of change without assuming every change is chemical"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Atoms and molecules as models; elements and compounds"
+        },
+        {
+          "n": 2,
+          "title": "Mixtures and separation: filtration, evaporation, chromatography demonstrations"
+        },
+        {
+          "n": 3,
+          "title": "Acids/bases in everyday contexts; indicators with teacher supervision"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Periodic table as an organised map; simple atomic models"
+        },
+        {
+          "n": 2,
+          "title": "Physical versus chemical change; evidence of reaction"
+        },
+        {
+          "n": 3,
+          "title": "Mass conservation concept and environmental chemistry"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Laboratory apparatus, variables, measurement and hazard symbols"
+        },
+        {
+          "n": 2,
+          "title": "Atomic structure, elements, compounds, mixtures and formula language"
+        },
+        {
+          "n": 3,
+          "title": "Separation methods and particle explanations"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Periodic table groups/periods and patterns in properties"
+        },
+        {
+          "n": 2,
+          "title": "Ionic/covalent bonding models; formulae and simple equations"
+        },
+        {
+          "n": 3,
+          "title": "Acids, alkalis, indicators, neutralisation and salts"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Balancing equations; conservation of atoms and reaction types"
+        },
+        {
+          "n": 2,
+          "title": "Relative atomic/molecular mass and introductory mole reasoning"
+        },
+        {
+          "n": 3,
+          "title": "Rates of reaction, energy changes and metals/reactivity"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Mole concept, stoichiometry, empirical formula and yield"
+        },
+        {
+          "n": 2,
+          "title": "Bonding, structure-property relationships and intermolecular forces"
+        },
+        {
+          "n": 3,
+          "title": "Acids, bases, salts, redox foundations and electrochemistry"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Energetics, kinetics, equilibrium and reaction pathways"
+        },
+        {
+          "n": 2,
+          "title": "Periodic trends, transition metals and quantitative analysis"
+        },
+        {
+          "n": 3,
+          "title": "Organic nomenclature, functional groups and polymer chemistry"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Advanced stoichiometry, gas laws and solution equilibria"
+        },
+        {
+          "n": 2,
+          "title": "Chemical kinetics, equilibrium constants and acid-base systems"
+        },
+        {
+          "n": 3,
+          "title": "Redox, electrochemical cells and analytical techniques"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Organic synthesis, mechanisms, stereochemistry and polymers"
+        },
+        {
+          "n": 2,
+          "title": "Thermodynamics, equilibrium, electrochemistry and industrial chemistry"
+        },
+        {
+          "n": 3,
+          "title": "Spectroscopy, instrumental analysis, research design and green chemistry"
+        }
+      ]
+    }
+  },
+  "biology": {
+    "title": "Biology & Life Sciences",
+    "subtitle": "Living systems, inheritance, evolution, ecology and biotechnology",
+    "purpose": "Build biological literacy from observation of organisms to molecular explanations, systems thinking, evidence evaluation and responsible application of life sciences.",
+    "project": "Create an evidence-based ecosystem or health investigation, model interactions and evaluate limitations.",
+    "strands": [
+      "Living organisms and classification",
+      "Cells, organisation and physiology",
+      "Genetics, inheritance and evolution",
+      "Ecology and environmental systems",
+      "Biotechnology, health and scientific ethics"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Living/non-living; needs of plants and animals"
+        },
+        {
+          "n": 2,
+          "title": "Observe growth, body parts and habitats"
+        },
+        {
+          "n": 3,
+          "title": "Care for living things and describe similarities/differences"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Plant structures and basic functions; animal groups"
+        },
+        {
+          "n": 2,
+          "title": "Life cycles and offspring resemblance"
+        },
+        {
+          "n": 3,
+          "title": "Habitats, food and water needs; observation journals"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Plant growth, pollination awareness and seed dispersal"
+        },
+        {
+          "n": 2,
+          "title": "Food chains: producers and consumers"
+        },
+        {
+          "n": 3,
+          "title": "Human body systems at an introductory level; health and hygiene"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Classification by observable characteristics and adaptations"
+        },
+        {
+          "n": 2,
+          "title": "Plant reproduction and life cycles; ecosystems"
+        },
+        {
+          "n": 3,
+          "title": "Food webs, interdependence and environmental change"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Cells as building blocks; microscope introduction/digital microscopy"
+        },
+        {
+          "n": 2,
+          "title": "Digestive, respiratory, circulatory and skeletal system models"
+        },
+        {
+          "n": 3,
+          "title": "Ecosystem interactions, energy flow and conservation"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Cell structures and specialised cells; microorganisms"
+        },
+        {
+          "n": 2,
+          "title": "Reproduction, inherited traits and variation"
+        },
+        {
+          "n": 3,
+          "title": "Adaptation, biodiversity, human impact and evidence-based health"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Cell theory, microscopy, diffusion and organisation"
+        },
+        {
+          "n": 2,
+          "title": "Nutrition, digestion, gas exchange and transport"
+        },
+        {
+          "n": 3,
+          "title": "Classification, ecosystems and sampling methods"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Photosynthesis, respiration and plant transport"
+        },
+        {
+          "n": 2,
+          "title": "Human coordination, reproduction and homeostasis foundations"
+        },
+        {
+          "n": 3,
+          "title": "Inheritance, variation, natural selection and population ecology"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "DNA, genes, chromosomes, cell division and reproduction"
+        },
+        {
+          "n": 2,
+          "title": "Evolution, biodiversity, pathogens, immunity and health"
+        },
+        {
+          "n": 3,
+          "title": "Ecosystem cycles, population dynamics and conservation data"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Cell ultrastructure, enzymes, membranes and transport"
+        },
+        {
+          "n": 2,
+          "title": "Biological molecules, nutrition, photosynthesis and respiration"
+        },
+        {
+          "n": 3,
+          "title": "Genetics, monohybrid inheritance and ecological relationships"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Homeostasis, nervous/endocrine coordination and immunity"
+        },
+        {
+          "n": 2,
+          "title": "Mitosis, meiosis, inheritance, variation and evolution"
+        },
+        {
+          "n": 3,
+          "title": "Population ecology, cycles and human impacts"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Molecular genetics, gene expression and biotechnology"
+        },
+        {
+          "n": 2,
+          "title": "Advanced physiology: transport, gas exchange, excretion and control"
+        },
+        {
+          "n": 3,
+          "title": "Evolutionary mechanisms, phylogeny and ecological modelling"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Genomics, gene regulation, genetic technologies and bioethics"
+        },
+        {
+          "n": 2,
+          "title": "Advanced cell biology, immunology, physiology and disease"
+        },
+        {
+          "n": 3,
+          "title": "Conservation biology, experimental design and independent investigation"
+        }
+      ]
+    }
+  },
+  "computer_science": {
+    "title": "Computer Science & Programming",
+    "subtitle": "Computational thinking, algorithms, software, data, networks and artificial intelligence",
+    "purpose": "Progress learners from confident digital participation to the design, implementation, testing and ethical evaluation of computational systems.",
+    "project": "Design a useful application or data product from user requirements through testing, documentation and ethical review.",
+    "strands": [
+      "Digital systems and computational thinking",
+      "Algorithms and programming",
+      "Data, information and databases",
+      "Networks, cybersecurity and systems",
+      "AI, software engineering and digital ethics"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Recognise digital devices and their purposes; sequencing instructions"
+        },
+        {
+          "n": 2,
+          "title": "Unplugged algorithms, patterns, debugging through play"
+        },
+        {
+          "n": 3,
+          "title": "Digital citizenship: privacy, kind communication and asking adults for help"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Input/output and how people use computing systems"
+        },
+        {
+          "n": 2,
+          "title": "Sequencing, events and simple block-based programs"
+        },
+        {
+          "n": 3,
+          "title": "Patterns, loops through movement and debugging"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Hardware/software concepts; files and responsible device use"
+        },
+        {
+          "n": 2,
+          "title": "Events, loops, conditionals and sprite-based storytelling"
+        },
+        {
+          "n": 3,
+          "title": "Collect, sort and represent simple data; safe online habits"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Decompose problems and write precise algorithms"
+        },
+        {
+          "n": 2,
+          "title": "Nested sequences, repetition, conditions and variables in blocks"
+        },
+        {
+          "n": 3,
+          "title": "Digital content creation, data tables and source awareness"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Algorithms, flowcharts, debugging and testing"
+        },
+        {
+          "n": 2,
+          "title": "Block programming with variables, events, loops and conditionals"
+        },
+        {
+          "n": 3,
+          "title": "Networks, search literacy, privacy and introductory cryptography patterns"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Abstraction, decomposition and algorithm efficiency intuition"
+        },
+        {
+          "n": 2,
+          "title": "Transition to text coding (e.g. Python): sequence, selection, iteration"
+        },
+        {
+          "n": 3,
+          "title": "Data representation, spreadsheets, web basics and cyber hygiene"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Python fundamentals, types, input/output and operators"
+        },
+        {
+          "n": 2,
+          "title": "Boolean logic, conditionals, loops, functions and decomposition"
+        },
+        {
+          "n": 3,
+          "title": "Data collection, tables, networks, passwords and threat awareness"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Functions, lists, strings, testing and debugging strategies"
+        },
+        {
+          "n": 2,
+          "title": "Algorithms: search/sort intuition, complexity as comparison"
+        },
+        {
+          "n": 3,
+          "title": "Web technologies, HTML/CSS/JavaScript foundations and databases"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Modular programming, files, exceptions and structured data"
+        },
+        {
+          "n": 2,
+          "title": "Data modelling, SQL foundations, APIs and software design"
+        },
+        {
+          "n": 3,
+          "title": "Networking protocols, encryption concepts, digital footprints and AI literacy"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Object-oriented programming, data structures and algorithm analysis"
+        },
+        {
+          "n": 2,
+          "title": "Web/application development, version control and collaborative workflows"
+        },
+        {
+          "n": 3,
+          "title": "Database design, networks, operating systems and cybersecurity fundamentals"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Advanced algorithms, recursion and computational complexity"
+        },
+        {
+          "n": 2,
+          "title": "Software engineering lifecycle, testing, APIs and deployment concepts"
+        },
+        {
+          "n": 3,
+          "title": "Data analysis, machine learning foundations, bias and responsible AI"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Data structures, algorithm design and performance analysis"
+        },
+        {
+          "n": 2,
+          "title": "Full-stack systems, databases, cloud architecture and secure development"
+        },
+        {
+          "n": 3,
+          "title": "Machine learning workflows, model evaluation, privacy and governance"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Capstone software engineering: requirements to deployed product"
+        },
+        {
+          "n": 2,
+          "title": "Advanced AI/data science, cybersecurity and distributed systems options"
+        },
+        {
+          "n": 3,
+          "title": "Research, technical documentation, ethics, usability and portfolio defence"
+        }
+      ]
+    }
+  },
+  "robotics": {
+    "title": "Robotics & Mechatronics",
+    "subtitle": "Mechanisms, electronics, sensing, control, embedded systems and autonomous machines",
+    "purpose": "Develop the ability to design, build, program, test and improve physical computing systems, progressing from simple mechanisms to autonomous, sensor-driven engineering.",
+    "project": "Build an autonomous prototype that senses, decides and acts; measure reliability and iterate.",
+    "strands": [
+      "Design thinking and mechanisms",
+      "Electricity, electronics and circuits",
+      "Sensors, actuators and embedded programming",
+      "Control systems, robotics and autonomy",
+      "Systems integration, safety and engineering documentation"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Build and compare stable structures; push/pull mechanisms"
+        },
+        {
+          "n": 2,
+          "title": "Explore wheels, axles, levers and simple cause/effect toys"
+        },
+        {
+          "n": 3,
+          "title": "Give a programmable toy a sequence of directions; safe tool habits"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Wheels, axles, ramps, gears as observable mechanisms"
+        },
+        {
+          "n": 2,
+          "title": "Input-action-output using switches and simple toys"
+        },
+        {
+          "n": 3,
+          "title": "Design a moving model and describe how it works"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Levers, pulleys, gears and structural stability"
+        },
+        {
+          "n": 2,
+          "title": "Conductors/insulators and simple battery-lamp circuits with supervision"
+        },
+        {
+          "n": 3,
+          "title": "Create a paper/cardboard automaton or simple moving prototype"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Mechanical advantage through simple machines"
+        },
+        {
+          "n": 2,
+          "title": "Circuit components: cell, wire, switch, lamp/motor; polarity awareness"
+        },
+        {
+          "n": 3,
+          "title": "Block-code a simple robot/simulator to move and respond to events"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Structures, gears, linkages and design constraints"
+        },
+        {
+          "n": 2,
+          "title": "LEDs, motors, switches and simple circuit diagrams"
+        },
+        {
+          "n": 3,
+          "title": "Program movement sequences; measure distance and turning accuracy"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Torque/speed intuition, gear ratios and chassis design"
+        },
+        {
+          "n": 2,
+          "title": "Sensors as inputs; motors/servos as outputs"
+        },
+        {
+          "n": 3,
+          "title": "Build a sensor-triggered prototype and document iterations"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Engineering design cycle, tolerances and mechanical assemblies"
+        },
+        {
+          "n": 2,
+          "title": "Breadboard circuits, LEDs, resistors and safe low-voltage power"
+        },
+        {
+          "n": 3,
+          "title": "Microcontroller/block coding: digital input/output and timed motion"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "DC motors, servo control, gears and drivetrain design"
+        },
+        {
+          "n": 2,
+          "title": "Ultrasonic/light/line sensors; calibration and threshold logic"
+        },
+        {
+          "n": 3,
+          "title": "Robot navigation, loops, conditionals and systematic debugging"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Circuit diagrams, Ohm's law applications and component selection"
+        },
+        {
+          "n": 2,
+          "title": "Microcontrollers, PWM, sensor fusion introduction and data logging"
+        },
+        {
+          "n": 3,
+          "title": "Autonomous line-following/obstacle-avoidance robot; test metrics"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Mechanical design, torque, gearing, materials and CAD"
+        },
+        {
+          "n": 2,
+          "title": "Transistors, motor drivers, power budgeting and embedded C/Python"
+        },
+        {
+          "n": 3,
+          "title": "Feedback control, state machines and reliable robot behaviours"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Kinematics of robot arms/mobile robots; coordinate frames"
+        },
+        {
+          "n": 2,
+          "title": "Sensor calibration, filtering, communication buses and actuators"
+        },
+        {
+          "n": 3,
+          "title": "PID concept, autonomous navigation and engineering validation"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Embedded systems architecture, real-time constraints and reliability"
+        },
+        {
+          "n": 2,
+          "title": "Control theory, robotics mathematics, computer vision foundations"
+        },
+        {
+          "n": 3,
+          "title": "Integrate multi-sensor robot; evaluate safety, energy and performance"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Advanced mechatronic system design and optimisation"
+        },
+        {
+          "n": 2,
+          "title": "Autonomy, localisation, mapping, machine vision and AI integration"
+        },
+        {
+          "n": 3,
+          "title": "Research-led robotics capstone, technical report, testing and demonstration"
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "title": "Engineering & Design Technology",
+    "subtitle": "Human-centred design, materials, structures, energy systems and engineered solutions",
+    "purpose": "Teach learners to identify needs, define constraints, model and prototype solutions, evaluate trade-offs and communicate engineering decisions responsibly.",
+    "project": "Solve a user-centred design brief with specifications, CAD/sketches, prototype tests and lifecycle evaluation.",
+    "strands": [
+      "Engineering habits and design process",
+      "Materials, structures and mechanics",
+      "Mechanical and electrical systems",
+      "Civil, environmental and product engineering",
+      "CAD, prototyping, optimisation and innovation"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Notice needs and design simple tools to solve classroom problems"
+        },
+        {
+          "n": 2,
+          "title": "Build stable towers and bridges with safe everyday materials"
+        },
+        {
+          "n": 3,
+          "title": "Draw a design, test it and describe one improvement"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Design for a user: purpose, materials and simple constraints"
+        },
+        {
+          "n": 2,
+          "title": "Structures, balance, joining and shape strength"
+        },
+        {
+          "n": 3,
+          "title": "Compare prototypes using observable evidence"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Plan-make-test-improve design cycle"
+        },
+        {
+          "n": 2,
+          "title": "Levers, wheels, axles, pulleys and material properties"
+        },
+        {
+          "n": 3,
+          "title": "Measure, sketch and communicate a simple solution"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Criteria, constraints, fair tests and design journals"
+        },
+        {
+          "n": 2,
+          "title": "Bridge/tower structures, forces and load distribution"
+        },
+        {
+          "n": 3,
+          "title": "Simple product design, sustainability and material reuse"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Mechanical systems, gears, linkages and motion transfer"
+        },
+        {
+          "n": 2,
+          "title": "Electrical product systems and energy efficiency"
+        },
+        {
+          "n": 3,
+          "title": "Scale drawings, measurement, prototypes and peer critique"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Engineering specifications, trade-offs and iterative testing"
+        },
+        {
+          "n": 2,
+          "title": "Structures, forces, materials and introductory CAD/block models"
+        },
+        {
+          "n": 3,
+          "title": "Water, energy and accessible design challenge"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Engineering design process, technical drawing and measurement"
+        },
+        {
+          "n": 2,
+          "title": "Materials science, stress/strain intuition and structural systems"
+        },
+        {
+          "n": 3,
+          "title": "Mechanical advantage, simple machines and sustainable design"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "CAD modelling, dimensioning and prototype evaluation"
+        },
+        {
+          "n": 2,
+          "title": "Statics, forces, trusses, mechanisms and material selection"
+        },
+        {
+          "n": 3,
+          "title": "Electrical systems, energy conversion and product lifecycle"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Design optimisation, tolerances and testing protocols"
+        },
+        {
+          "n": 2,
+          "title": "Fluid systems, thermal design and renewable-energy technologies"
+        },
+        {
+          "n": 3,
+          "title": "Human factors, ergonomics, inclusive and sustainable product design"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Engineering mathematics, mechanics and materials selection"
+        },
+        {
+          "n": 2,
+          "title": "Mechanical/electrical systems, technical drawings and CAD assemblies"
+        },
+        {
+          "n": 3,
+          "title": "Civil structures, energy systems and environmental impact assessment"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Statics, dynamics, strength of materials and failure analysis"
+        },
+        {
+          "n": 2,
+          "title": "Circuits, power, mechanisms and manufacturing processes"
+        },
+        {
+          "n": 3,
+          "title": "Design for manufacture, life-cycle analysis and project management"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Engineering modelling, simulation and optimisation"
+        },
+        {
+          "n": 2,
+          "title": "Thermal/fluid systems, structures and control applications"
+        },
+        {
+          "n": 3,
+          "title": "Systems engineering, risk, standards, sustainability and technical economics"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Advanced design synthesis and verification/validation"
+        },
+        {
+          "n": 2,
+          "title": "Specialisation project: mechanical, electrical, civil or product engineering"
+        },
+        {
+          "n": 3,
+          "title": "Capstone portfolio, prototype, test evidence and design defence"
+        }
+      ]
+    }
+  },
+  "earth_environment": {
+    "title": "Earth & Environmental Science",
+    "subtitle": "Earth systems, climate, geology, ecosystems, resources and space science",
+    "purpose": "Enable learners to understand interconnected Earth systems, interpret environmental evidence, evaluate human impacts and propose scientifically defensible sustainability solutions.",
+    "project": "Analyse a local environmental challenge using field observations or open data and propose a measurable intervention.",
+    "strands": [
+      "Earth materials, geology and landscapes",
+      "Weather, climate and atmosphere",
+      "Water, oceans and Earth systems",
+      "Ecology, resources and sustainability",
+      "Astronomy, space science and environmental data"
+    ],
+    "grades": {
+      "K": [
+        {
+          "n": 1,
+          "title": "Observe weather, day/night, soil, rocks and living surroundings"
+        },
+        {
+          "n": 2,
+          "title": "Sort natural materials and describe local habitats"
+        },
+        {
+          "n": 3,
+          "title": "Care for water, plants and shared environments"
+        }
+      ],
+      "1": [
+        {
+          "n": 1,
+          "title": "Daily weather observations and seasonal patterns"
+        },
+        {
+          "n": 2,
+          "title": "Landforms, rocks, soil and water in the local environment"
+        },
+        {
+          "n": 3,
+          "title": "Sun, Moon and day/night observations"
+        }
+      ],
+      "2": [
+        {
+          "n": 1,
+          "title": "Water cycle through models; clouds and rainfall records"
+        },
+        {
+          "n": 2,
+          "title": "Habitats, resources, waste and simple conservation actions"
+        },
+        {
+          "n": 3,
+          "title": "Sunlight, shadows and patterns in the sky"
+        }
+      ],
+      "3": [
+        {
+          "n": 1,
+          "title": "Weather instruments and graphing temperature/rainfall"
+        },
+        {
+          "n": 2,
+          "title": "Rocks, soil formation, erosion and landforms"
+        },
+        {
+          "n": 3,
+          "title": "Ecosystems, food webs and human environmental effects"
+        }
+      ],
+      "4": [
+        {
+          "n": 1,
+          "title": "Water cycle, watersheds and freshwater systems"
+        },
+        {
+          "n": 2,
+          "title": "Earth's changing surface: weathering, erosion and deposition"
+        },
+        {
+          "n": 3,
+          "title": "Solar system models, rotation/revolution and seasons"
+        }
+      ],
+      "5": [
+        {
+          "n": 1,
+          "title": "Earth systems interactions: geosphere, hydrosphere, atmosphere, biosphere"
+        },
+        {
+          "n": 2,
+          "title": "Climate versus weather; climate data and human influences"
+        },
+        {
+          "n": 3,
+          "title": "Resources, energy choices, biodiversity and sustainability"
+        }
+      ],
+      "6": [
+        {
+          "n": 1,
+          "title": "Minerals, rocks, plate tectonics and geological hazards"
+        },
+        {
+          "n": 2,
+          "title": "Atmosphere, weather systems and interpreting maps/data"
+        },
+        {
+          "n": 3,
+          "title": "Solar system, gravity, scale and space observation"
+        }
+      ],
+      "7": [
+        {
+          "n": 1,
+          "title": "Earth's interior, tectonic processes, earthquakes and volcanoes"
+        },
+        {
+          "n": 2,
+          "title": "Water resources, oceans, circulation and pollution"
+        },
+        {
+          "n": 3,
+          "title": "Ecosystem services, resource use and sustainability metrics"
+        }
+      ],
+      "8": [
+        {
+          "n": 1,
+          "title": "Climate system, greenhouse effect and evidence of climate change"
+        },
+        {
+          "n": 2,
+          "title": "Biogeochemical cycles, biodiversity and population ecology"
+        },
+        {
+          "n": 3,
+          "title": "Astronomy: stars, galaxies, stellar life cycles and observation"
+        }
+      ],
+      "9": [
+        {
+          "n": 1,
+          "title": "Geological time, plate tectonics and Earth materials"
+        },
+        {
+          "n": 2,
+          "title": "Meteorology, climate modelling and climate risk"
+        },
+        {
+          "n": 3,
+          "title": "Ecosystem dynamics, conservation and environmental sampling"
+        }
+      ],
+      "10": [
+        {
+          "n": 1,
+          "title": "Ocean-atmosphere interactions, carbon cycle and climate feedbacks"
+        },
+        {
+          "n": 2,
+          "title": "Energy resources, environmental chemistry and pollution pathways"
+        },
+        {
+          "n": 3,
+          "title": "Astronomy, orbital mechanics and planetary habitability"
+        }
+      ],
+      "11": [
+        {
+          "n": 1,
+          "title": "Advanced climate science, paleoclimate and uncertainty"
+        },
+        {
+          "n": 2,
+          "title": "Earth resources, geohazards, hydrology and environmental management"
+        },
+        {
+          "n": 3,
+          "title": "Remote sensing, GIS, spatial data and ecological modelling"
+        }
+      ],
+      "12": [
+        {
+          "n": 1,
+          "title": "Systems-level climate and Earth-system analysis"
+        },
+        {
+          "n": 2,
+          "title": "Environmental impact assessment, sustainability policy and restoration"
+        },
+        {
+          "n": 3,
+          "title": "Independent field/lab research, data interpretation and scientific communication"
+        }
+      ]
+    }
+  }
+}
